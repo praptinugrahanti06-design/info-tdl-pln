@@ -36,12 +36,12 @@
 <body class="bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
   <div class="app-shell max-w-3xl mx-auto w-full bg-slate-50 dark:bg-slate-950 shadow-2xl relative">
 
-    <!-- ==================== HEADER BAR (KOMPAK FIT-SCREEN) ==================== -->
-    <header class="shrink-0 bg-gradient-to-r from-slate-900 via-blue-900 to-cyan-700 text-white px-3 pt-2 pb-1.5 shadow-md z-20">
+    <!-- ==================== HEADER BAR ==================== -->
+    <header class="shrink-0 bg-gradient-to-r from-slate-900 via-blue-900 to-cyan-700 text-white px-3.5 pt-2.5 pb-2 shadow-md z-20">
       <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2 min-w-0">
+        <div class="flex items-center gap-2.5 min-w-0">
           <!-- LOGO HEADER SVG dengan list putih tebal -->
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="42" height="42" fill="none" class="shrink-0 shadow-md rounded-[9px]">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="46" height="46" fill="none" class="shrink-0 shadow-md rounded-[10px]">
             <rect x="3" y="3" width="114" height="114" rx="20" fill="#182235" stroke="#FFFFFF" stroke-width="5.5"/>
             <path d="M24 56 L60 26 L78 41 V32 H87 V48.5 L96 56" stroke="#38BDF8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M34 55 V86" stroke="#38BDF8" stroke-width="5.5" stroke-linecap="round"/>
@@ -60,67 +60,67 @@
           </svg>
 
           <div class="min-w-0">
-            <h1 class="text-[13px] sm:text-sm font-extrabold tracking-tight leading-tight truncate">
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight leading-tight truncate">
               KALKULATOR TARIF LISTRIK & TOKEN
             </h1>
-            <p class="text-[10px] text-cyan-100/90 font-medium truncate">
+            <p class="text-[11px] text-cyan-100/95 font-medium truncate">
               TR (450VA–197kVA) • TM (240kVA–2MVA)
             </p>
-            <p id="headerSettingInfo" class="text-[9px] text-amber-300 font-semibold truncate">
+            <p id="headerSettingInfo" class="text-[10px] text-amber-300 font-semibold truncate">
               PBJ-TL/PPJ Umum 9% • Ind 3% • Sos/Pem 0% • Adm Rp 3.500
             </p>
           </div>
         </div>
 
-        <div class="flex items-center gap-1 shrink-0">
+        <div class="flex items-center gap-1.5 shrink-0">
           <button type="button" onclick="openSettingsModal()" title="Setting PBJ-TL/PPJ & Admin Bank"
-            class="glass-pill w-7 h-7 rounded-lg flex items-center justify-center text-[11px] hover:bg-white/25 active:scale-95 transition text-amber-300">
+            class="glass-pill w-9 h-9 rounded-xl flex items-center justify-center text-sm hover:bg-white/25 active:scale-95 transition text-amber-300">
             <i class="fa-solid fa-gear"></i>
           </button>
           <button type="button" onclick="refreshAllData()" title="Refresh Data"
-            class="glass-pill w-7 h-7 rounded-lg flex items-center justify-center text-[11px] hover:bg-white/25 active:scale-95 transition">
+            class="glass-pill w-9 h-9 rounded-xl flex items-center justify-center text-sm hover:bg-white/25 active:scale-95 transition">
             <i id="refreshIcon" class="fa-solid fa-rotate"></i>
           </button>
           <button type="button" onclick="toggleTheme()" title="Ganti Tema Terang / Gelap"
-            class="glass-pill w-7 h-7 rounded-lg flex items-center justify-center text-[11px] hover:bg-white/25 active:scale-95 transition">
+            class="glass-pill w-9 h-9 rounded-xl flex items-center justify-center text-sm hover:bg-white/25 active:scale-95 transition">
             <i id="themeIcon" class="fa-solid fa-moon"></i>
           </button>
         </div>
       </div>
 
       <!-- Keterangan Independen Ringkas -->
-      <p class="mt-1 text-[8.5px] italic text-amber-100/95 leading-tight bg-black/20 rounded px-1.5 py-0.5 truncate">
+      <p class="mt-1.5 text-[9.5px] italic text-amber-100/95 leading-tight bg-black/20 rounded-md px-2 py-1 truncate">
         *aplikasi simulasi independen (bukan aplikasi resmi instansi listrik), nominal bersifat perkiraan
       </p>
 
       <!-- Counter Pengunjung -->
-      <div class="mt-1 grid grid-cols-3 gap-1 text-[10px]">
-        <div class="glass-pill rounded-md px-1.5 py-0.5 flex items-center justify-between">
-          <span class="text-cyan-100 flex items-center gap-1"><i class="fa-regular fa-eye text-amber-300 text-[9px]"></i>Hari</span>
-          <strong id="cntToday" class="text-white font-extrabold text-[11px]">...</strong>
+      <div class="mt-1.5 grid grid-cols-3 gap-1.5 text-[11px]">
+        <div class="glass-pill rounded-lg px-2 py-1 flex items-center justify-between">
+          <span class="text-cyan-100 flex items-center gap-1"><i class="fa-regular fa-eye text-amber-300 text-[10px]"></i>Hari</span>
+          <strong id="cntToday" class="text-white font-extrabold text-xs">...</strong>
         </div>
-        <div class="glass-pill rounded-md px-1.5 py-0.5 flex items-center justify-between">
-          <span class="text-cyan-100 flex items-center gap-1"><i class="fa-regular fa-calendar-check text-emerald-300 text-[9px]"></i>Bulan</span>
-          <strong id="cntMonth" class="text-white font-extrabold text-[11px]">...</strong>
+        <div class="glass-pill rounded-lg px-2 py-1 flex items-center justify-between">
+          <span class="text-cyan-100 flex items-center gap-1"><i class="fa-regular fa-calendar-check text-emerald-300 text-[10px]"></i>Bulan</span>
+          <strong id="cntMonth" class="text-white font-extrabold text-xs">...</strong>
         </div>
-        <div class="glass-pill rounded-md px-1.5 py-0.5 flex items-center justify-between">
-          <span class="text-cyan-100 flex items-center gap-1"><i class="fa-solid fa-chart-line text-sky-300 text-[9px]"></i>Total</span>
-          <strong id="cntTotal" class="text-white font-extrabold text-[11px]">...</strong>
+        <div class="glass-pill rounded-lg px-2 py-1 flex items-center justify-between">
+          <span class="text-cyan-100 flex items-center gap-1"><i class="fa-solid fa-chart-line text-sky-300 text-[10px]"></i>Total</span>
+          <strong id="cntTotal" class="text-white font-extrabold text-xs">...</strong>
         </div>
       </div>
 
       <!-- Desktop Top Navigation -->
-      <div class="hidden sm:grid grid-cols-4 gap-1.5 mt-1.5">
-        <button type="button" onclick="switchTab('tdl')" id="deskTab-tdl" class="desk-tab py-1 rounded-lg text-[11px] font-bold transition bg-white text-blue-900 shadow">
+      <div class="hidden sm:grid grid-cols-4 gap-2 mt-2">
+        <button type="button" onclick="switchTab('tdl')" id="deskTab-tdl" class="desk-tab py-1.5 rounded-lg text-xs font-bold transition bg-white text-blue-900 shadow">
           <i class="fa-solid fa-bolt mr-1"></i> INFO TDL
         </button>
-        <button type="button" onclick="switchTab('rm')" id="deskTab-rm" class="desk-tab py-1 rounded-lg text-[11px] font-bold transition glass-pill text-white hover:bg-white/20">
+        <button type="button" onclick="switchTab('rm')" id="deskTab-rm" class="desk-tab py-1.5 rounded-lg text-xs font-bold transition glass-pill text-white hover:bg-white/20">
           <i class="fa-solid fa-gauge-high mr-1"></i> ENERGI MIN
         </button>
-        <button type="button" onclick="switchTab('token')" id="deskTab-token" class="desk-tab py-1 rounded-lg text-[11px] font-bold transition glass-pill text-white hover:bg-white/20">
+        <button type="button" onclick="switchTab('token')" id="deskTab-token" class="desk-tab py-1.5 rounded-lg text-xs font-bold transition glass-pill text-white hover:bg-white/20">
           <i class="fa-solid fa-coins mr-1"></i> BELI TOKEN
         </button>
-        <button type="button" onclick="switchTab('simulasi')" id="deskTab-simulasi" class="desk-tab py-1 rounded-lg text-[11px] font-bold transition glass-pill text-white hover:bg-white/20">
+        <button type="button" onclick="switchTab('simulasi')" id="deskTab-simulasi" class="desk-tab py-1.5 rounded-lg text-xs font-bold transition glass-pill text-white hover:bg-white/20">
           <i class="fa-solid fa-plug-circle-plus mr-1"></i> SIMULASI
         </button>
       </div>
@@ -139,142 +139,142 @@
         <i class="fa-solid fa-circle-notch fa-spin"></i>
         <span>Memuat Kalkulator Tarif Listrik & Token...</span>
       </div>
-      <p class="text-[10px] text-slate-400 mt-3 font-semibold tracking-wider">Developed by SONY WAHYU_2026</p>
+      <p class="text-[11px] text-slate-400 mt-3 font-semibold tracking-wider">Developed by SONY WAHYU_2026</p>
     </div>
 
-    <!-- ==================== MAIN FIT-SCREEN CONTENT (TANPA SCROLL) ==================== -->
-    <main class="fit-main px-2.5 py-2">
+    <!-- ==================== MAIN FIT-SCREEN CONTENT (PROPORSIONAL HP) ==================== -->
+    <main class="fit-main px-3 py-2.5">
 
       <!-- TAB 1: INFO TDL -->
       <section id="tab-tdl" class="tab-panel tab-fade flex-1 flex flex-col min-h-0">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-2.5 shadow-sm border border-slate-200/80 dark:border-slate-800 flex-1 flex flex-col gap-2 min-h-0">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-3 shadow-sm border border-slate-200/80 dark:border-slate-800 flex-1 flex flex-col gap-2.5 min-h-0">
           <div class="flex items-center justify-between shrink-0">
-            <h2 class="text-xs font-extrabold text-slate-800 dark:text-white flex items-center gap-1.5">
-              <span class="w-5 h-5 rounded-md bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 flex items-center justify-center text-[10px]">
+            <h2 class="text-sm font-extrabold text-slate-800 dark:text-white flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 flex items-center justify-center text-xs">
                 <i class="fa-solid fa-bolt"></i>
               </span>
               Informasi Tarif Dasar Listrik
             </h2>
-            <span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">TA TW IV 2026</span>
+            <span class="text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">TA TW IV 2026</span>
           </div>
 
           <div class="grid grid-cols-2 gap-2 shrink-0">
             <div>
-              <label for="tdlDaya" class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">1. Daya (TR & TM)</label>
+              <label for="tdlDaya" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">1. Daya (TR & TM)</label>
               <select id="tdlDaya" onchange="syncTdlKategori(); renderInfoTdlResult();"
-                class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1.5 text-[11px] font-semibold focus:outline-none focus:ring-2 focus:ring-cyan-500"></select>
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-cyan-500"></select>
             </div>
             <div>
-              <label for="tdlKategori" class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 flex items-center justify-between">
+              <label for="tdlKategori" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1 flex items-center justify-between">
                 <span>2. Tarif / Golongan</span>
-                <i class="fa-solid fa-lock text-[8px] text-cyan-600 dark:text-cyan-400"></i>
+                <i class="fa-solid fa-lock text-[9px] text-cyan-600 dark:text-cyan-400"></i>
               </label>
               <select id="tdlKategori" onchange="onTarifUserChange('tdl', this.value); renderInfoTdlResult();"
-                class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1.5 text-[11px] font-semibold focus:outline-none focus:ring-2 focus:ring-cyan-500"></select>
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-cyan-500"></select>
             </div>
           </div>
 
-          <div id="tdlResultCard" class="rounded-xl bg-gradient-to-br from-slate-900 via-blue-950 to-cyan-900 text-white p-3 shadow-md flex-1 flex flex-col justify-between"></div>
+          <div id="tdlResultCard" class="rounded-2xl bg-gradient-to-br from-slate-900 via-blue-950 to-cyan-900 text-white p-3.5 shadow-md flex-1 flex flex-col justify-between"></div>
         </div>
       </section>
 
       <!-- TAB 2: CEK ENERGI MINIMAL & ESTIMASI PEMBAYARAN -->
       <section id="tab-rm" class="tab-panel tab-fade hidden flex-1 flex flex-col min-h-0">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-2.5 shadow-sm border border-slate-200/80 dark:border-slate-800 flex-1 flex flex-col gap-1.5 min-h-0">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-3 shadow-sm border border-slate-200/80 dark:border-slate-800 flex-1 flex flex-col gap-2 min-h-0">
           <div class="flex items-center justify-between shrink-0">
-            <h2 class="text-xs font-extrabold flex items-center gap-1.5">
-              <span class="w-5 h-5 rounded-md bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 flex items-center justify-center text-[10px]">
+            <h2 class="text-sm font-extrabold flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 flex items-center justify-center text-xs">
                 <i class="fa-solid fa-gauge-high"></i>
               </span>
-              Energi Minimal & Estimasi Tagihan
+              Energi Minimal & Tagihan
             </h2>
-            <span id="rmBadgeParam" class="text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300">40–720 JN</span>
+            <span id="rmBadgeParam" class="text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300">40–720 JN</span>
           </div>
 
-          <div class="grid grid-cols-2 gap-1.5 shrink-0">
+          <div class="grid grid-cols-2 gap-2 shrink-0">
             <div>
-              <label for="rmDaya" class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">1. Daya Tersambung</label>
+              <label for="rmDaya" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">1. Daya Tersambung</label>
               <select id="rmDaya" onchange="syncRmKategori(); calcRmPreview();"
-                class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1.5 text-[11px] font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500"></select>
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-amber-500"></select>
             </div>
             <div>
-              <label for="rmKategori" class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 flex items-center justify-between">
+              <label for="rmKategori" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 flex items-center justify-between">
                 <span>2. Tarif / Golongan</span>
-                <i class="fa-solid fa-lock text-[8px] text-amber-600 dark:text-amber-400"></i>
+                <i class="fa-solid fa-lock text-[9px] text-amber-600 dark:text-amber-400"></i>
               </label>
               <select id="rmKategori" onchange="onTarifUserChange('rm', this.value); calcRmPreview();"
-                class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1.5 text-[11px] font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500"></select>
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-amber-500"></select>
             </div>
           </div>
 
-          <div id="rmHeroBox" class="grid grid-cols-2 gap-1.5 shrink-0"></div>
-          <div id="rmAlert720" class="hidden shrink-0 rounded-lg bg-rose-50 dark:bg-rose-950/50 border border-rose-300 dark:border-rose-700 px-2 py-1.5 text-[10px] text-rose-800 dark:text-rose-200 font-semibold leading-tight"></div>
-          <div id="rmDetailCard" class="rounded-xl bg-slate-900 text-white p-2.5 shadow-md space-y-1 text-[11px] flex-1 flex flex-col justify-center"></div>
+          <div id="rmHeroBox" class="grid grid-cols-2 gap-2 shrink-0"></div>
+          <div id="rmAlert720" class="hidden shrink-0 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-300 dark:border-rose-700 px-2.5 py-1.5 text-[11px] text-rose-800 dark:text-rose-200 font-semibold leading-snug"></div>
+          <div id="rmDetailCard" class="rounded-2xl bg-slate-900 text-white p-3 shadow-md space-y-1.5 text-xs flex-1 flex flex-col justify-center"></div>
 
-          <div class="grid grid-cols-3 gap-1.5 shrink-0">
+          <div class="grid grid-cols-3 gap-2 shrink-0">
             <div>
-              <label for="rmKwhLwbp" class="block text-[9.5px] font-bold text-slate-500">kWh LWBP/Total</label>
+              <label for="rmKwhLwbp" class="block text-[10.5px] font-bold text-slate-500">kWh LWBP/Total</label>
               <input id="rmKwhLwbp" type="number" min="0" step="1" value="0" oninput="calcRmPreview()"
-                class="w-full mt-0.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1 text-[11px] font-bold" />
+                class="w-full mt-0.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-extrabold" />
             </div>
             <div id="wrapRmWbp">
-              <label for="rmKwhWbp" class="block text-[9.5px] font-bold text-orange-600 dark:text-orange-400">kWh WBP</label>
+              <label for="rmKwhWbp" class="block text-[10.5px] font-bold text-orange-600 dark:text-orange-400">kWh WBP</label>
               <input id="rmKwhWbp" type="number" min="0" step="1" value="0" oninput="calcRmPreview()"
-                class="w-full mt-0.5 rounded-lg border border-orange-300 dark:border-orange-700 bg-orange-50/50 dark:bg-slate-800 px-2 py-1 text-[11px] font-bold" />
+                class="w-full mt-0.5 rounded-xl border border-orange-300 dark:border-orange-700 bg-orange-50/50 dark:bg-slate-800 px-2.5 py-2 text-xs font-extrabold" />
             </div>
             <div id="wrapRmKvarh">
-              <label for="rmKvarh" class="block text-[9.5px] font-bold text-slate-500">kVArh Meter</label>
+              <label for="rmKvarh" class="block text-[10.5px] font-bold text-slate-500">kVArh Meter</label>
               <input id="rmKvarh" type="number" min="0" step="1" value="0" oninput="calcRmPreview()"
-                class="w-full mt-0.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1 text-[11px] font-bold" />
+                class="w-full mt-0.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-extrabold" />
             </div>
           </div>
 
           <button type="button" onclick="copyRmSummary()"
-            class="shrink-0 w-full py-2 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white text-[11px] font-extrabold shadow active:scale-[0.99] transition flex items-center justify-center gap-1.5">
-            <i class="fa-regular fa-copy"></i> Salin Ringkasan Energi Minimal
+            class="shrink-0 w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white text-xs font-extrabold shadow-md active:scale-[0.99] transition flex items-center justify-center gap-2">
+            <i class="fa-regular fa-copy text-sm"></i> Salin Ringkasan Energi Minimal
           </button>
         </div>
       </section>
 
       <!-- TAB 3: BELI TOKEN -->
       <section id="tab-token" class="tab-panel tab-fade hidden flex-1 flex flex-col min-h-0">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-2.5 shadow-sm border border-slate-200/80 dark:border-slate-800 flex-1 flex flex-col gap-1.5 min-h-0">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-3 shadow-sm border border-slate-200/80 dark:border-slate-800 flex-1 flex flex-col gap-2 min-h-0">
           <div class="flex items-center justify-between shrink-0">
-            <h2 class="text-xs font-extrabold flex items-center gap-1.5">
-              <span class="w-5 h-5 rounded-md bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300 flex items-center justify-center text-[10px]">
+            <h2 class="text-sm font-extrabold flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300 flex items-center justify-center text-xs">
                 <i class="fa-solid fa-coins"></i>
               </span>
-              Simulasi Pembelian Token Listrik
+              Simulasi Pembelian Token
             </h2>
-            <span id="tokBadgeParam" class="text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-violet-100 text-violet-800 dark:bg-violet-900/40 dark:text-violet-300">Max 720 JN</span>
+            <span id="tokBadgeParam" class="text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-800 dark:bg-violet-900/40 dark:text-violet-300">Max 720 JN</span>
           </div>
 
-          <div class="grid grid-cols-2 gap-1.5 shrink-0">
+          <div class="grid grid-cols-2 gap-2 shrink-0">
             <div>
-              <label for="tokPhasa" class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">1. Phasa Prabayar</label>
+              <label for="tokPhasa" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">1. Phasa Prabayar</label>
               <select id="tokPhasa" onchange="syncTokenDaya(); calcTokenPreview();"
-                class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1.5 text-[11px] font-semibold focus:outline-none focus:ring-2 focus:ring-violet-500">
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-violet-500">
                 <option value="1F" selected>1 Phasa (450VA–11kVA)</option>
                 <option value="3F">3 Phasa (6.6kVA–33kVA)</option>
               </select>
             </div>
             <div>
-              <label for="tokDaya" class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">2. Daya Listrik</label>
+              <label for="tokDaya" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">2. Daya Listrik</label>
               <select id="tokDaya" onchange="syncTokenKategori(); calcTokenPreview();"
-                class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1.5 text-[11px] font-semibold focus:outline-none focus:ring-2 focus:ring-violet-500"></select>
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-violet-500"></select>
             </div>
             <div>
-              <label for="tokKategori" class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 flex items-center justify-between">
+              <label for="tokKategori" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 flex items-center justify-between">
                 <span>3. Tarif / Golongan</span>
-                <i class="fa-solid fa-lock text-[8px] text-violet-600 dark:text-violet-400"></i>
+                <i class="fa-solid fa-lock text-[9px] text-violet-600 dark:text-violet-400"></i>
               </label>
               <select id="tokKategori" onchange="onTarifUserChange('token', this.value); calcTokenPreview();"
-                class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1.5 text-[11px] font-semibold focus:outline-none focus:ring-2 focus:ring-violet-500"></select>
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-violet-500"></select>
             </div>
             <div>
-              <label for="tokNominalSelect" class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">4. Nominal (Rupiah)</label>
+              <label for="tokNominalSelect" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">4. Nominal (Rupiah)</label>
               <select id="tokNominalSelect" onchange="toggleCustomNominal(); calcTokenPreview();"
-                class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1.5 text-[11px] font-semibold focus:outline-none focus:ring-2 focus:ring-violet-500">
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-violet-500">
                 <option value="20000" selected>Rp 20.000</option>
                 <option value="50000">Rp 50.000</option>
                 <option value="100000">Rp 100.000</option>
@@ -290,77 +290,76 @@
 
           <div id="wrapTokCustom" class="hidden shrink-0">
             <input id="tokNominalCustom" type="number" min="5000" step="1000" value="20000" placeholder="Ketik nominal rupiah..." oninput="calcTokenPreview()"
-              class="w-full rounded-lg border border-violet-300 dark:border-violet-700 bg-violet-50/50 dark:bg-slate-800 px-2.5 py-1.5 text-[11px] font-extrabold" />
+              class="w-full rounded-xl border border-violet-300 dark:border-violet-700 bg-violet-50/50 dark:bg-slate-800 px-3 py-2 text-xs font-extrabold" />
           </div>
 
-          <div id="tokenAlert720" class="hidden shrink-0 rounded-lg bg-rose-50 dark:bg-rose-950/50 border border-rose-300 dark:border-rose-700 px-2 py-1.5 text-[10px] text-rose-800 dark:text-rose-200 font-semibold leading-tight"></div>
-          <div id="tokenResultCard" class="rounded-xl bg-gradient-to-br from-indigo-950 via-violet-900 to-slate-900 text-white p-3 shadow-md flex-1 flex flex-col justify-between"></div>
+          <div id="tokenAlert720" class="hidden shrink-0 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-300 dark:border-rose-700 px-2.5 py-2 text-[11px] text-rose-800 dark:text-rose-200 font-semibold leading-snug"></div>
+          <div id="tokenResultCard" class="rounded-2xl bg-gradient-to-br from-indigo-950 via-violet-900 to-slate-900 text-white p-3.5 shadow-md flex-1 flex flex-col justify-between"></div>
 
           <button type="button" onclick="copyTokenSummary()"
-            class="shrink-0 w-full py-2 px-3 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white text-[11px] font-extrabold shadow active:scale-[0.99] transition flex items-center justify-center gap-1.5">
-            <i class="fa-regular fa-copy"></i> Salin Ringkasan Pembelian Token
+            class="shrink-0 w-full py-3 px-4 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white text-xs font-extrabold shadow-md active:scale-[0.99] transition flex items-center justify-center gap-2">
+            <i class="fa-regular fa-copy text-sm"></i> Salin Ringkasan Pembelian Token
           </button>
         </div>
       </section>
 
-      <!-- TAB 4: SIMULASI BP & UJL -->
+      <!-- TAB 4: SIMULASI BP & UJL (TANPA TULISAN PERMEN) -->
       <section id="tab-simulasi" class="tab-panel tab-fade hidden flex-1 flex flex-col min-h-0">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-2.5 shadow-sm border border-slate-200/80 dark:border-slate-800 flex-1 flex flex-col gap-1.5 min-h-0">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-3 shadow-sm border border-slate-200/80 dark:border-slate-800 flex-1 flex flex-col gap-2 min-h-0">
           <div class="flex items-center justify-between shrink-0">
-            <h2 class="text-xs font-extrabold flex items-center gap-1.5">
-              <span class="w-5 h-5 rounded-md bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 flex items-center justify-center text-[10px]">
+            <h2 class="text-sm font-extrabold flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 flex items-center justify-center text-xs">
                 <i class="fa-solid fa-plug-circle-plus"></i>
               </span>
               Simulasi Biaya BP & UJL
             </h2>
-            <span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">Permen 27/2017</span>
           </div>
 
-          <div class="grid grid-cols-2 gap-1.5 shrink-0">
+          <div class="grid grid-cols-2 gap-2 shrink-0">
             <div>
-              <label for="bpLayanan" class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">1. Layanan</label>
+              <label for="bpLayanan" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">1. Layanan</label>
               <select id="bpLayanan" onchange="syncBpPhasaOptions(); calcBpUjlPreview();"
-                class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1.5 text-[11px] font-semibold">
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-bold">
                 <option value="Prabayar" selected>Prabayar / Token</option>
                 <option value="Pascabayar">Pascabayar</option>
               </select>
             </div>
             <div>
-              <label for="bpJenis" class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">2. Permohonan</label>
+              <label for="bpJenis" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">2. Permohonan</label>
               <select id="bpJenis" onchange="syncBpPhasaOptions(); calcBpUjlPreview();"
-                class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1.5 text-[11px] font-semibold">
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-bold">
                 <option value="Pasang Baru" selected>Pasang Baru (PB)</option>
                 <option value="Tambah Daya">Tambah Daya (TD)</option>
               </select>
             </div>
             <div>
-              <label id="lblBpPhasa" for="bpPhasa" class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">3. Phasa / Tegangan</label>
+              <label id="lblBpPhasa" for="bpPhasa" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">3. Phasa / Tegangan</label>
               <select id="bpPhasa" onchange="syncBpDayaLists(); calcBpUjlPreview();"
-                class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1.5 text-[11px] font-semibold"></select>
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-bold"></select>
             </div>
             <div id="wrapDayaLama" class="hidden">
-              <label for="bpDayaLama" class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">4. Daya Lama</label>
+              <label for="bpDayaLama" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">4. Daya Lama</label>
               <select id="bpDayaLama" onchange="onBpDayaLamaChange(); calcBpUjlPreview();"
-                class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1.5 text-[11px] font-semibold"></select>
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-bold"></select>
             </div>
             <div>
-              <label id="lblBpDayaBaru" for="bpDayaBaru" class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">4. Daya Baru</label>
+              <label id="lblBpDayaBaru" for="bpDayaBaru" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">4. Daya Baru</label>
               <select id="bpDayaBaru" onchange="syncBpKategori(); calcBpUjlPreview();"
-                class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1.5 text-[11px] font-semibold"></select>
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-bold"></select>
             </div>
             <div>
-              <label for="bpKategori" class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 flex items-center justify-between">
+              <label for="bpKategori" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 flex items-center justify-between">
                 <span id="lblBpKategori">5. Tarif / Golongan</span>
-                <i class="fa-solid fa-lock text-[8px] text-emerald-600 dark:text-emerald-400"></i>
+                <i class="fa-solid fa-lock text-[9px] text-emerald-600 dark:text-emerald-400"></i>
               </label>
               <select id="bpKategori" onchange="onTarifUserChange('simulasi', this.value); calcBpUjlPreview();"
-                class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1.5 text-[11px] font-semibold"></select>
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-bold"></select>
             </div>
             <div id="wrapBpToken" class="col-span-2">
               <div class="flex items-center gap-2">
-                <label for="bpTokenSelect" class="text-[10px] font-bold text-slate-500 dark:text-slate-400 shrink-0">Token Perdana:</label>
+                <label for="bpTokenSelect" class="text-[11px] font-bold text-slate-500 dark:text-slate-400 shrink-0">Token Perdana:</label>
                 <select id="bpTokenSelect" onchange="calcBpUjlPreview()"
-                  class="flex-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1 text-[11px] font-semibold">
+                  class="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-bold">
                   <option value="20000" selected>Rp 20.000 (Minimal)</option>
                   <option value="50000">Rp 50.000</option>
                   <option value="100000">Rp 100.000</option>
@@ -371,40 +370,40 @@
             </div>
           </div>
 
-          <div id="bpPreviewBox" class="rounded-xl bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900 text-white p-3 shadow-md flex-1 flex flex-col justify-between"></div>
+          <div id="bpPreviewBox" class="rounded-2xl bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900 text-white p-3.5 shadow-md flex-1 flex flex-col justify-between"></div>
 
           <button type="button" onclick="copyBpSummary()"
-            class="shrink-0 w-full py-2 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-[11px] font-extrabold shadow active:scale-[0.99] transition flex items-center justify-center gap-1.5">
-            <i class="fa-regular fa-copy"></i> Salin Ringkasan Simulasi BP & UJL
+            class="shrink-0 w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-extrabold shadow-md active:scale-[0.99] transition flex items-center justify-center gap-2">
+            <i class="fa-regular fa-copy text-sm"></i> Salin Ringkasan Simulasi BP & UJL
           </button>
         </div>
       </section>
     </main>
 
     <!-- WATERMARK SLIM -->
-    <div class="shrink-0 py-0.5 text-center bg-slate-100/80 dark:bg-slate-950 border-t border-slate-200/70 dark:border-slate-800/70">
-      <span class="text-[9px] font-extrabold tracking-wider text-slate-500 dark:text-slate-400">
+    <div class="shrink-0 py-1 text-center bg-slate-100/80 dark:bg-slate-950 border-t border-slate-200/70 dark:border-slate-800/70">
+      <span class="text-[10px] font-extrabold tracking-wider text-slate-500 dark:text-slate-400">
         <i class="fa-solid fa-code text-cyan-600 dark:text-cyan-400 mr-1"></i>Developed by SONY WAHYU_2026
       </span>
     </div>
 
-    <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
-    <nav class="sm:hidden shrink-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-1.5 py-1 grid grid-cols-4 gap-1 z-20">
-      <button type="button" onclick="switchTab('tdl')" id="mobTab-tdl" class="mob-tab flex flex-col items-center justify-center py-1 rounded-lg text-blue-700 dark:text-cyan-400 bg-blue-50 dark:bg-slate-800 font-bold transition">
-        <i class="fa-solid fa-bolt text-xs"></i>
-        <span class="text-[9px] mt-0.5 leading-tight">INFO TDL</span>
+    <!-- ==================== MOBILE BOTTOM NAVIGATION (TOMBOL LEBIH BESAR) ==================== -->
+    <nav class="sm:hidden shrink-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 grid grid-cols-4 gap-1.5 z-20">
+      <button type="button" onclick="switchTab('tdl')" id="mobTab-tdl" class="mob-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-blue-700 dark:text-cyan-400 bg-blue-50 dark:bg-slate-800 font-bold transition">
+        <i class="fa-solid fa-bolt text-base"></i>
+        <span class="text-[10.5px] mt-0.5 leading-tight">INFO TDL</span>
       </button>
-      <button type="button" onclick="switchTab('rm')" id="mobTab-rm" class="mob-tab flex flex-col items-center justify-center py-1 rounded-lg text-slate-500 dark:text-slate-400 font-medium transition">
-        <i class="fa-solid fa-gauge-high text-xs"></i>
-        <span class="text-[9px] mt-0.5 leading-tight">ENERGI MIN</span>
+      <button type="button" onclick="switchTab('rm')" id="mobTab-rm" class="mob-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 font-semibold transition">
+        <i class="fa-solid fa-gauge-high text-base"></i>
+        <span class="text-[10.5px] mt-0.5 leading-tight">ENERGI MIN</span>
       </button>
-      <button type="button" onclick="switchTab('token')" id="mobTab-token" class="mob-tab flex flex-col items-center justify-center py-1 rounded-lg text-slate-500 dark:text-slate-400 font-medium transition">
-        <i class="fa-solid fa-coins text-xs"></i>
-        <span class="text-[9px] mt-0.5 leading-tight">BELI TOKEN</span>
+      <button type="button" onclick="switchTab('token')" id="mobTab-token" class="mob-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 font-semibold transition">
+        <i class="fa-solid fa-coins text-base"></i>
+        <span class="text-[10.5px] mt-0.5 leading-tight">BELI TOKEN</span>
       </button>
-      <button type="button" onclick="switchTab('simulasi')" id="mobTab-simulasi" class="mob-tab flex flex-col items-center justify-center py-1 rounded-lg text-slate-500 dark:text-slate-400 font-medium transition">
-        <i class="fa-solid fa-plug-circle-plus text-xs"></i>
-        <span class="text-[9px] mt-0.5 leading-tight">SIMULASI</span>
+      <button type="button" onclick="switchTab('simulasi')" id="mobTab-simulasi" class="mob-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 font-semibold transition">
+        <i class="fa-solid fa-plug-circle-plus text-base"></i>
+        <span class="text-[10.5px] mt-0.5 leading-tight">SIMULASI</span>
       </button>
     </nav>
 
@@ -412,10 +411,10 @@
     <div id="settingsModal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 flex items-center justify-center p-3.5">
       <div class="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-sm overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-700">
         <div class="px-4 py-3 bg-gradient-to-r from-slate-900 via-blue-900 to-cyan-800 text-white flex items-center justify-between">
-          <h3 class="text-xs sm:text-sm font-extrabold flex items-center gap-2">
+          <h3 class="text-sm font-extrabold flex items-center gap-2">
             <i class="fa-solid fa-gear text-amber-300"></i> Setting PBJ-TL (PPJ) & Admin Bank
           </h3>
-          <button type="button" onclick="closeSettingsModal()" class="w-7 h-7 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center text-xs">
+          <button type="button" onclick="closeSettingsModal()" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center text-sm">
             <i class="fa-solid fa-xmark"></i>
           </button>
         </div>
@@ -423,44 +422,44 @@
         <form id="formSettings" onsubmit="submitSettingsForm(event)" class="p-4 space-y-3 text-xs">
           <div class="grid grid-cols-2 gap-2.5">
             <div>
-              <label for="setPpj" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">PBJ-TL / PPJ Umum (%)</label>
+              <label for="setPpj" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">PBJ-TL / PPJ Umum (%)</label>
               <div class="relative">
                 <input id="setPpj" type="number" step="0.5" min="0" max="25" required
-                  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 pr-7 text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+                  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 pr-7 text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-cyan-500" />
                 <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 font-bold">%</span>
               </div>
-              <p class="text-[9.5px] text-slate-400 mt-0.5">RT, Bisnis, Multiguna</p>
+              <p class="text-[10px] text-slate-400 mt-0.5">RT, Bisnis, Multiguna</p>
             </div>
             <div>
-              <label for="setPpjIndustri" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">PBJ-TL Industri (%)</label>
+              <label for="setPpjIndustri" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">PBJ-TL Industri (%)</label>
               <div class="relative">
                 <input id="setPpjIndustri" type="number" step="0.5" min="0" max="25" required
-                  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 pr-7 text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+                  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 pr-7 text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-cyan-500" />
                 <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 font-bold">%</span>
               </div>
-              <p class="text-[9.5px] text-slate-400 mt-0.5">Khusus Industri (def. 3%)</p>
+              <p class="text-[10px] text-slate-400 mt-0.5">Khusus Industri (def. 3%)</p>
             </div>
           </div>
 
           <div>
-            <label for="setAdminBank" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Biaya Admin Bank / Loket (Rupiah)</label>
+            <label for="setAdminBank" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Biaya Admin Bank / Loket (Rupiah)</label>
             <div class="relative">
               <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold">Rp</span>
               <input id="setAdminBank" type="number" step="500" min="0" required
-                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 pl-9 pr-3 py-2 text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 pl-9 pr-3 py-2.5 text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-cyan-500" />
             </div>
           </div>
 
-          <div class="rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 px-2.5 py-1.5 text-[10px] text-emerald-800 dark:text-emerald-300">
+          <div class="rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 px-2.5 py-2 text-[11px] text-emerald-800 dark:text-emerald-300">
             <i class="fa-solid fa-shield-halved mr-1"></i> Tarif <b>Sosial</b> & <b>Pemerintahan</b> otomatis <b>0%</b> (bebas PBJ-TL / PPJ).
           </div>
 
-          <button type="button" onclick="resetSettingsDefault()" class="text-[11px] font-bold text-cyan-600 dark:text-cyan-400 hover:underline">
+          <button type="button" onclick="resetSettingsDefault()" class="text-xs font-bold text-cyan-600 dark:text-cyan-400 hover:underline">
             <i class="fa-solid fa-rotate-left mr-1"></i>Reset Default (Umum 9%, Industri 3%, Adm 3.500)
           </button>
 
           <button id="btnSaveSettings" type="submit"
-            class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white text-xs font-extrabold shadow-md active:scale-[0.99] transition flex items-center justify-center gap-2">
+            class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white text-sm font-extrabold shadow-md active:scale-[0.99] transition flex items-center justify-center gap-2">
             <i class="fa-solid fa-check"></i> Simpan Pengaturan
           </button>
         </form>
@@ -468,8 +467,8 @@
     </div>
 
     <!-- ==================== TOAST NOTIFICATION ==================== -->
-    <div id="toastWrap" class="hidden fixed bottom-16 sm:bottom-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-sm">
-      <div id="toastBox" class="toast-anim rounded-xl px-3.5 py-2.5 shadow-2xl text-white text-xs font-bold flex items-center gap-2.5">
+    <div id="toastWrap" class="hidden fixed bottom-20 sm:bottom-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-sm">
+      <div id="toastBox" class="toast-anim rounded-xl px-4 py-3 shadow-2xl text-white text-xs font-bold flex items-center gap-2.5">
         <i id="toastIcon" class="fa-solid fa-circle-check text-base"></i>
         <span id="toastMsg" class="leading-snug">Berhasil!</span>
       </div>
@@ -872,17 +871,17 @@
       if ($('tab-' + name)) $('tab-' + name).classList.remove('hidden');
 
       document.querySelectorAll('.mob-tab').forEach(b => {
-        b.className = 'mob-tab flex flex-col items-center justify-center py-1 rounded-lg text-slate-500 dark:text-slate-400 font-medium transition';
+        b.className = 'mob-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 font-semibold transition';
       });
       if ($('mobTab-' + name)) {
-        $('mobTab-' + name).className = 'mob-tab flex flex-col items-center justify-center py-1 rounded-lg text-blue-700 dark:text-cyan-400 bg-blue-50 dark:bg-slate-800 font-bold transition';
+        $('mobTab-' + name).className = 'mob-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-blue-700 dark:text-cyan-400 bg-blue-50 dark:bg-slate-800 font-bold transition';
       }
 
       document.querySelectorAll('.desk-tab').forEach(b => {
-        b.className = 'desk-tab py-1 rounded-lg text-[11px] font-bold transition glass-pill text-white hover:bg-white/20';
+        b.className = 'desk-tab py-1.5 rounded-lg text-xs font-bold transition glass-pill text-white hover:bg-white/20';
       });
       if ($('deskTab-' + name)) {
-        $('deskTab-' + name).className = 'desk-tab py-1 rounded-lg text-[11px] font-bold transition bg-white text-blue-900 shadow';
+        $('deskTab-' + name).className = 'desk-tab py-1.5 rounded-lg text-xs font-bold transition bg-white text-blue-900 shadow';
       }
     }
 
@@ -932,7 +931,7 @@
       }
     }
 
-    // ==================== TAB 1: INFO TDL (FIT-SCREEN) ====================
+    // ==================== TAB 1: INFO TDL (FONT PROPORSIONAL HP) ====================
     function initTabTdl() {
       $('tdlDaya').innerHTML = buildDayaOptions(STATE.dayaList);
       $('tdlDaya').selectedIndex = 0;
@@ -964,50 +963,50 @@
       const isSubsidi = t.status.includes('Subsidi') && !t.status.includes('Non');
 
       card.innerHTML = `
-        <div class="flex items-start justify-between gap-2 pb-2 border-b border-white/15">
+        <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-white/15">
           <div>
             <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="text-base font-extrabold tracking-tight text-amber-300">${t.golongan}</span>
-              <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold ${isSubsidi ? 'bg-emerald-500/25 text-emerald-200' : 'bg-amber-500/25 text-amber-200'}">${t.status}</span>
-              ${isGanda ? '<span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-orange-500/30 text-orange-200">GANDA</span>' : ''}
+              <span class="text-lg font-extrabold tracking-tight text-amber-300">${t.golongan}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isSubsidi ? 'bg-emerald-500/25 text-emerald-200' : 'bg-amber-500/25 text-amber-200'}">${t.status}</span>
+              ${isGanda ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-500/30 text-orange-200">GANDA</span>' : ''}
             </div>
-            <p class="text-[10.5px] text-cyan-100 font-medium">${t.kategori} • ${fmtDayaLabel(va)}</p>
-            <p class="text-[9.5px] text-slate-300">${d.fasa} • Pembatas ${d.pembatas}</p>
+            <p class="text-xs text-cyan-100 font-semibold mt-0.5">${t.kategori} • ${fmtDayaLabel(va)}</p>
+            <p class="text-[11px] text-slate-300">${d.fasa} • Pembatas ${d.pembatas}</p>
           </div>
-          <span class="px-2 py-0.5 rounded-md bg-white/15 text-[10px] font-extrabold">${d.tegangan}</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white/15 text-xs font-extrabold">${d.tegangan}</span>
         </div>
 
-        <div class="grid grid-cols-2 gap-2 my-2">
-          <div class="bg-white/10 rounded-lg p-2">
-            <div class="text-[9.5px] text-cyan-200">${isGanda ? 'Tarif LWBP' : 'Tarif Dasar / kWh'}</div>
-            <div class="text-sm font-extrabold text-white mt-0.5">${fmtRp(lwbp, 2)}</div>
+        <div class="grid grid-cols-2 gap-2.5 my-2.5">
+          <div class="bg-white/10 rounded-xl p-2.5">
+            <div class="text-[10.5px] text-cyan-200">${isGanda ? 'Tarif LWBP' : 'Tarif Dasar / kWh'}</div>
+            <div class="text-base font-extrabold text-white mt-0.5">${fmtRp(lwbp, 2)}</div>
           </div>
-          <div class="bg-white/10 rounded-lg p-2">
-            <div class="text-[9.5px] text-orange-200">Tarif WBP</div>
-            <div class="text-sm font-extrabold ${wbp > 0 ? 'text-amber-300' : 'text-slate-400'} mt-0.5">${wbp > 0 ? fmtRp(wbp, 2) : '—'}</div>
+          <div class="bg-white/10 rounded-xl p-2.5">
+            <div class="text-[10.5px] text-orange-200">Tarif WBP</div>
+            <div class="text-base font-extrabold ${wbp > 0 ? 'text-amber-300' : 'text-slate-400'} mt-0.5">${wbp > 0 ? fmtRp(wbp, 2) : '—'}</div>
           </div>
-          <div class="bg-white/10 rounded-lg p-2">
-            <div class="text-[9.5px] text-emerald-200">Energi Min (${jamMin} JN)</div>
-            <div class="text-xs font-extrabold text-emerald-300 mt-0.5">${fmtNum(rmKwh, 1)} kWh</div>
-            <div class="text-[9.5px] text-slate-300">Rp. ${fmtNum(rmRp, 0)}</div>
+          <div class="bg-white/10 rounded-xl p-2.5">
+            <div class="text-[10.5px] text-emerald-200">Energi Min (${jamMin} JN)</div>
+            <div class="text-sm font-extrabold text-emerald-300 mt-0.5">${fmtNum(rmKwh, 1)} kWh</div>
+            <div class="text-[11px] text-slate-300">Rp. ${fmtNum(rmRp, 0)}</div>
           </div>
-          <div class="bg-amber-500/15 border border-amber-400/30 rounded-lg p-2">
-            <div class="text-[9.5px] text-amber-200">Batas Max (${jamMax} JN)</div>
-            <div class="text-xs font-extrabold text-amber-300 mt-0.5">${fmtNum(maxKwh720, 1)} kWh</div>
-            <div class="text-[9.5px] text-amber-100/90">Rp. ${fmtNum(maxRp720, 0)}</div>
+          <div class="bg-amber-500/15 border border-amber-400/30 rounded-xl p-2.5">
+            <div class="text-[10.5px] text-amber-200">Batas Max (${jamMax} JN)</div>
+            <div class="text-sm font-extrabold text-amber-300 mt-0.5">${fmtNum(maxKwh720, 1)} kWh</div>
+            <div class="text-[11px] text-amber-100/90">Rp. ${fmtNum(maxRp720, 0)}</div>
           </div>
         </div>
 
-        <div class="space-y-1 text-[10.5px] bg-black/25 rounded-lg p-2">
+        <div class="space-y-1.5 text-xs bg-black/25 rounded-xl p-2.5">
           <div class="flex justify-between"><span class="text-slate-300">Tarif Kelebihan kVArh</span><strong class="${kvarh > 0 ? 'text-sky-300' : 'text-slate-400'}">${kvarh > 0 ? fmtRp(kvarh, 2) : '—'}</strong></div>
           <div class="flex justify-between"><span class="text-slate-300">Tarif PBJ-TL (PPJ)</span><strong class="${ppjPct === 0 ? 'text-emerald-300' : 'text-amber-200'}">${ppjPct === 0 ? '0% (Bebas PPJ)' : ppjPct + '%'}</strong></div>
           <div class="flex justify-between"><span class="text-slate-300">Ketentuan PPN</span><strong class="text-white">${t.ppnPersen > 0 && va > 6600 ? 'PPN ' + t.ppnPersen + '% (>6.600 VA)' : 'Bebas PPN (0%)'}</strong></div>
-          <div class="pt-1 border-t border-white/10 text-[9.5px] text-cyan-100 leading-snug"><i class="fa-solid fa-circle-info mr-1 text-cyan-300"></i>${t.ketentuan}</div>
+          <div class="pt-1.5 border-t border-white/10 text-[11px] text-cyan-100 leading-snug"><i class="fa-solid fa-circle-info mr-1 text-cyan-300"></i>${t.ketentuan}</div>
         </div>
       `;
     }
 
-    // ==================== TAB 2: CEK ENERGI MINIMAL (FIT-SCREEN) ====================
+    // ==================== TAB 2: CEK ENERGI MINIMAL (FONT PROPORSIONAL HP) ====================
     function initTabRm() {
       $('rmDaya').innerHTML = buildDayaOptions(STATE.dayaList);
       $('rmDaya').selectedIndex = 0;
@@ -1036,7 +1035,7 @@
       const adminBank = STATE.config.ADMIN_BANK || 0;
       const ppnPct = (t.ppnPersen > 0 && va > 6600) ? (t.ppnPersen / 100) : 0;
 
-      $('rmBadgeParam').textContent = `${jamMin}–${jamMax} JN • PBJ-TL ${ppjPersen}%`;
+      $('rmBadgeParam').textContent = `${jamMin}–${jamMax} JN • PPJ ${ppjPersen}%`;
       $('wrapRmWbp').classList.toggle('hidden', !isGanda);
       $('wrapRmKvarh').classList.toggle('hidden', !hasKvarh);
 
@@ -1088,15 +1087,15 @@
       const grandTotal = subtotalEnergi + dendaKvarh + ppjRp + ppnRp + adminBank;
 
       $('rmHeroBox').innerHTML = `
-        <div class="rounded-xl bg-gradient-to-br from-blue-600 to-cyan-600 text-white p-2 shadow">
-          <div class="text-[9px] font-bold text-cyan-100 uppercase">Energi Min (${jamMin} JN)</div>
-          <div class="text-sm font-extrabold">${fmtNum(minKwh, 1)} kWh</div>
-          <div class="text-[9px] text-cyan-100">Max ${jamMax} JN: <b>${fmtNum(maxKwh720, 1)} kWh</b></div>
+        <div class="rounded-xl bg-gradient-to-br from-blue-600 to-cyan-600 text-white p-2.5 shadow">
+          <div class="text-[10px] font-bold text-cyan-100 uppercase">Energi Min (${jamMin} JN)</div>
+          <div class="text-base font-extrabold mt-0.5">${fmtNum(minKwh, 1)} kWh</div>
+          <div class="text-[10px] text-cyan-100">Max ${jamMax} JN: <b>${fmtNum(maxKwh720, 1)} kWh</b></div>
         </div>
-        <div class="rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white p-2 shadow">
-          <div class="text-[9px] font-bold text-amber-100 uppercase">Biaya Energi Min</div>
-          <div class="text-sm font-extrabold">${fmtRp(minRpEnergi, 0)}</div>
-          <div class="text-[9px] text-amber-100">${fmtNum(minKwh, 1)} × ${fmtRp(lwbp, 2)}</div>
+        <div class="rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white p-2.5 shadow">
+          <div class="text-[10px] font-bold text-amber-100 uppercase">Biaya Energi Min</div>
+          <div class="text-base font-extrabold mt-0.5">${fmtRp(minRpEnergi, 0)}</div>
+          <div class="text-[10px] text-amber-100">${fmtNum(minKwh, 1)} × ${fmtRp(lwbp, 2)}</div>
         </div>
       `;
 
@@ -1107,9 +1106,9 @@
       };
 
       $('rmDetailCard').innerHTML = `
-        <div class="flex items-center justify-between gap-1 pb-1 border-b border-white/15">
-          <span class="font-bold text-cyan-300 text-[10.5px]">Rincian Estimasi Tagihan</span>
-          <span class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold ${badgeClass}">${statusLabel}</span>
+        <div class="flex items-center justify-between gap-1 pb-1.5 border-b border-white/15">
+          <span class="font-bold text-cyan-300 text-xs">Rincian Estimasi Tagihan</span>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${badgeClass}">${statusLabel}</span>
         </div>
         <div class="flex justify-between"><span class="text-slate-300">Minimal (${d.dayaKva} kVA × ${jamMin})</span><strong>${fmtRp(minRpEnergi, 0)}</strong></div>
         ${totalKwh > 0 ? `<div class="flex justify-between"><span class="text-slate-300">Aktual (${fmtNum(totalKwh, 1)} kWh)</span><strong class="${over720 ? 'text-rose-300' : ''}">${fmtRp(biayaAktual, 0)}</strong></div>` : ''}
@@ -1118,9 +1117,9 @@
         <div class="flex justify-between"><span class="${ppjPersen === 0 ? 'text-emerald-300' : 'text-amber-200'}">PBJ-TL / PPJ (${ppjPersen}%)</span><strong class="${ppjPersen === 0 ? 'text-emerald-300' : 'text-amber-200'}">${fmtRp(ppjRp, 0)}</strong></div>
         ${ppnPct > 0 ? `<div class="flex justify-between"><span class="text-slate-300">PPN 11%</span><strong>${fmtRp(ppnRp, 0)}</strong></div>` : ''}
         <div class="flex justify-between"><span class="text-cyan-200">Admin Bank</span><strong class="text-cyan-200">${fmtRp(adminBank, 0)}</strong></div>
-        <div class="flex justify-between items-center pt-1.5 border-t border-white/20 text-xs">
+        <div class="flex justify-between items-center pt-1.5 border-t border-white/20 text-sm">
           <span class="font-extrabold text-amber-300">TOTAL ESTIMASI</span>
-          <span class="font-extrabold text-amber-300 text-sm">${fmtRp(grandTotal, 0)}</span>
+          <span class="font-extrabold text-amber-300 text-base">${fmtRp(grandTotal, 0)}</span>
         </div>
       `;
     }
@@ -1133,7 +1132,7 @@
       copyTextSafe(txt, 'Ringkasan Energi Minimal disalin!');
     }
 
-    // ==================== TAB 3: BELI TOKEN (FIT-SCREEN) ====================
+    // ==================== TAB 3: BELI TOKEN (FONT PROPORSIONAL HP) ====================
     function initTabToken() {
       $('tokPhasa').selectedIndex = 0;
       $('tokNominalSelect').selectedIndex = 0;
@@ -1196,7 +1195,7 @@
           <div class="flex items-center justify-between gap-2">
             <span><i class="fa-solid fa-ban text-rose-600 dark:text-rose-400 mr-1"></i><b>OVER ${jamMax} JN!</b> Maks ${fmtNum(maxKwh720, 1)} kWh (${fmtRp(maxNominal720, 0)})</span>
             <button type="button" onclick="applyMaxTokenNominal(${maxNominal720})"
-              class="shrink-0 px-2 py-1 rounded bg-rose-600 hover:bg-rose-500 text-white text-[9.5px] font-extrabold">Sesuaikan</button>
+              class="shrink-0 px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[10.5px] font-extrabold">Sesuaikan</button>
           </div>`;
       } else {
         alertEl.classList.add('hidden');
@@ -1213,23 +1212,23 @@
       $('tokenResultCard').innerHTML = `
         <div class="flex items-center justify-between border-b border-white/15 pb-2">
           <div>
-            <div class="text-[9.5px] text-violet-200 uppercase font-bold flex items-center gap-1">
+            <div class="text-[10.5px] text-violet-200 uppercase font-bold flex items-center gap-1.5">
               <span>Jumlah Token (kWh)</span>
-              <span class="px-1.5 py-0.5 rounded text-[8.5px] font-extrabold ${over720 ? 'bg-rose-500/40 text-rose-200' : 'bg-emerald-500/30 text-emerald-200'}">
+              <span class="px-1.5 py-0.5 rounded text-[9.5px] font-extrabold ${over720 ? 'bg-rose-500/40 text-rose-200' : 'bg-emerald-500/30 text-emerald-200'}">
                 ${over720 ? 'OVER 720 JN' : 'OK ≤ 720 JN'}
               </span>
             </div>
-            <div class="text-xl sm:text-2xl font-extrabold ${over720 ? 'text-rose-300' : 'text-amber-300'}">${fmtNum(jumlahTokenKwh, 2)} <span class="text-sm">kWh</span></div>
+            <div class="text-2xl font-extrabold ${over720 ? 'text-rose-300' : 'text-amber-300'}">${fmtNum(jumlahTokenKwh, 2)} <span class="text-sm">kWh</span></div>
           </div>
           <div class="text-right">
-            <span class="px-1.5 py-0.5 rounded bg-white/15 text-[9.5px] font-extrabold">${t.golongan}</span>
-            <div class="text-[9.5px] text-violet-200 mt-0.5">${fmtDayaLabel(va)}</div>
-            <div class="text-[9.5px] text-cyan-200">TDL ${fmtRp(tarif, 2)}</div>
+            <span class="px-2 py-0.5 rounded bg-white/15 text-[10.5px] font-extrabold">${t.golongan}</span>
+            <div class="text-[10.5px] text-violet-200 mt-0.5">${fmtDayaLabel(va)}</div>
+            <div class="text-[10.5px] text-cyan-200">TDL ${fmtRp(tarif, 2)}</div>
           </div>
         </div>
 
-        <div class="bg-black/25 rounded-lg p-1.5 my-1.5 space-y-1">
-          <div class="flex justify-between text-[9.5px]">
+        <div class="bg-black/25 rounded-lg p-2 my-1.5 space-y-1">
+          <div class="flex justify-between text-[10.5px]">
             <span class="text-violet-200">Kuota ${jamMax} JN</span>
             <strong class="${over720 ? 'text-rose-300' : 'text-emerald-300'}">${fmtNum(maxKwh720, 1)} kWh (Maks ${fmtRp(maxNominal720, 0)})</strong>
           </div>
@@ -1238,15 +1237,15 @@
           </div>
         </div>
 
-        <div class="space-y-1 text-[11px]">
+        <div class="space-y-1 text-xs">
           <div class="flex justify-between"><span class="text-violet-100">Nominal Pembelian</span><strong>${fmtRp(nominal, 0)}</strong></div>
           <div class="flex justify-between"><span class="${ppjPersen === 0 ? 'text-emerald-300' : 'text-amber-200'}">PBJ-TL / PPJ (${ppjPersen}%)</span><strong class="${ppjPersen === 0 ? 'text-emerald-300' : 'text-amber-200'}">- ${fmtRp(ppjRp, 0)}</strong></div>
           ${ppnPct > 0 ? `<div class="flex justify-between"><span class="text-rose-200">PPN 11%</span><strong class="text-rose-200">- ${fmtRp(ppnRp, 0)}</strong></div>` : ''}
           <div class="flex justify-between"><span class="text-emerald-200">Rupiah Beli Token</span><strong class="text-emerald-300">${fmtRp(rupiahBeliToken, 0)}</strong></div>
           <div class="flex justify-between"><span class="text-cyan-200">Admin Bank</span><strong class="text-cyan-200">+ ${fmtRp(adminBank, 0)}</strong></div>
-          <div class="flex justify-between items-center pt-1.5 border-t border-white/20 text-xs">
+          <div class="flex justify-between items-center pt-1.5 border-t border-white/20 text-sm">
             <span class="font-extrabold text-white">TOTAL BAYAR</span>
-            <span class="font-extrabold text-amber-300 text-sm">${fmtRp(totalBayar, 0)}</span>
+            <span class="font-extrabold text-amber-300 text-base">${fmtRp(totalBayar, 0)}</span>
           </div>
         </div>
       `;
@@ -1260,7 +1259,7 @@
       copyTextSafe(txt, 'Ringkasan Token disalin!');
     }
 
-    // ==================== TAB 4: SIMULASI BP & UJL (FIT-SCREEN) ====================
+    // ==================== TAB 4: SIMULASI BP & UJL (FONT PROPORSIONAL HP) ====================
     function initTabSimulasi() {
       $('bpLayanan').value = 'Prabayar';
       $('bpJenis').value = 'Pasang Baru';
@@ -1391,9 +1390,9 @@
       let migrasiBadge = '';
       if (jenis === 'Tambah Daya' && dLama) {
         if (dLama.tegangan === 'TR' && dBaru.tegangan === 'TM') {
-          migrasiBadge = '<span class="ml-1 px-1.5 py-0.5 rounded bg-amber-500/30 text-amber-200 text-[8.5px] font-extrabold">TR → TM</span>';
+          migrasiBadge = '<span class="ml-1 px-1.5 py-0.5 rounded bg-amber-500/30 text-amber-200 text-[9.5px] font-extrabold">TR → TM</span>';
         } else if (is1Phasa(dLama) && !is1Phasa(dBaru)) {
-          migrasiBadge = '<span class="ml-1 px-1.5 py-0.5 rounded bg-cyan-500/30 text-cyan-200 text-[8.5px] font-extrabold">1Φ → 3Φ</span>';
+          migrasiBadge = '<span class="ml-1 px-1.5 py-0.5 rounded bg-cyan-500/30 text-cyan-200 text-[9.5px] font-extrabold">1Φ → 3Φ</span>';
         }
       }
 
@@ -1408,26 +1407,26 @@
       };
 
       $('bpPreviewBox').innerHTML = `
-        <div class="flex items-center justify-between border-b border-white/15 pb-1.5">
+        <div class="flex items-center justify-between border-b border-white/15 pb-2">
           <div>
-            <div class="text-[9.5px] text-emerald-200 uppercase font-bold flex items-center flex-wrap">
+            <div class="text-[10.5px] text-emerald-200 uppercase font-bold flex items-center flex-wrap">
               <span>${jenis} • ${layanan} • ${tBaru.golongan}</span>${migrasiBadge}
             </div>
-            <div class="text-[11.5px] font-extrabold text-white">${jenis === 'Tambah Daya' ? fmtDayaLabel(dayaLama) + ' → ' : ''}${fmtDayaLabel(dayaBaru)} (Δ ${fmtNum(selisihVa)} VA)</div>
-            <div class="text-[9.5px] text-teal-200">${tBaru.kategori} • ${dBaru.fasa} • ${dBaru.pembatas}</div>
+            <div class="text-xs font-extrabold text-white mt-0.5">${jenis === 'Tambah Daya' ? fmtDayaLabel(dayaLama) + ' → ' : ''}${fmtDayaLabel(dayaBaru)} (Δ ${fmtNum(selisihVa)} VA)</div>
+            <div class="text-[10.5px] text-teal-200">${tBaru.kategori} • ${dBaru.fasa} • ${dBaru.pembatas}</div>
           </div>
-          <span class="px-1.5 py-0.5 rounded bg-white/15 text-[9.5px] font-bold">${dBaru.tegangan}</span>
+          <span class="px-2 py-0.5 rounded-lg bg-white/15 text-[10.5px] font-bold">${dBaru.tegangan}</span>
         </div>
-        <div class="space-y-1 text-[11px] my-1.5">
+        <div class="space-y-1.5 text-xs my-2">
           <div class="flex justify-between"><span class="text-emerald-100">Biaya Penyambungan (BP)</span><strong>${fmtRp(bp, 0)}</strong></div>
           <div class="flex justify-between"><span class="text-emerald-100">UJL</span><strong>${fmtRp(ujl, 0)}</strong></div>
           ${layanan === 'Prabayar' ? `<div class="flex justify-between"><span class="text-emerald-100">Token Perdana</span><strong>${fmtRp(tokenPerdana, 0)}</strong></div>` : ''}
-          <div class="flex justify-between items-center pt-1.5 border-t border-white/20 text-xs">
+          <div class="flex justify-between items-center pt-1.5 border-t border-white/20 text-sm">
             <span class="font-extrabold text-amber-300">ESTIMASI TOTAL BIAYA</span>
-            <span class="font-extrabold text-amber-300 text-sm">${fmtRp(total, 0)}</span>
+            <span class="font-extrabold text-amber-300 text-base">${fmtRp(total, 0)}</span>
           </div>
         </div>
-        <p class="text-[9px] text-emerald-200/90 leading-tight">*Belum termasuk biaya SLO, NIDI, materai, dan admin bank/loket.${dLama && dLama.tegangan === 'TR' && dBaru.tegangan === 'TM' ? ' Migrasi TR→TM menyesuaikan ketentuan unit penyedia listrik.' : ''}</p>
+        <p class="text-[10px] text-emerald-200/90 leading-snug">*Belum termasuk biaya SLO, NIDI, materai, dan admin bank/loket.${dLama && dLama.tegangan === 'TR' && dBaru.tegangan === 'TM' ? ' Migrasi TR→TM menyesuaikan ketentuan unit penyedia listrik.' : ''}</p>
       `;
     }
 
@@ -1450,7 +1449,7 @@
     function showToast(msg, type = 'success') {
       const colors = { success: 'bg-emerald-600', error: 'bg-rose-600', info: 'bg-blue-700' };
       const icons = { success: 'fa-solid fa-circle-check', error: 'fa-solid fa-circle-exclamation', info: 'fa-solid fa-circle-info' };
-      $('toastBox').className = `toast-anim rounded-xl px-3.5 py-2.5 shadow-2xl text-white text-xs font-bold flex items-center gap-2.5 ${colors[type] || colors.success}`;
+      $('toastBox').className = `toast-anim rounded-xl px-4 py-3 shadow-2xl text-white text-xs font-bold flex items-center gap-2.5 ${colors[type] || colors.success}`;
       $('toastIcon').className = `${icons[type] || icons.success} text-base shrink-0`;
       $('toastMsg').textContent = msg;
       $('toastWrap').classList.remove('hidden');
