@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0F172A" />
+  <title>Informasi TDL PLN | TR & TM</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] } } }
+    };
+  </script>
+
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .app-shell { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+    .scroll-area { flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
+    .scroll-area::-webkit-scrollbar { width: 4px; }
+    .scroll-area::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 999px; }
+    .glass-pill { background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.22); }
+    @keyframes slideUpToast { from { opacity: 0; transform: translate(-50%, 16px) scale(0.96); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+    .toast-anim { animation: slideUpToast 0.24s ease-out forwards; }
+    @keyframes fadeInTab { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .tab-fade { animation: fadeInTab 0.2s ease-out; }
+    @keyframes pulseGlow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+    .splash-pulse { animation: pulseGlow 1.8s ease-in-out infinite; }
+  </style>
+</head>
+
+<body class="bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
+  <div class="app-shell max-w-3xl mx-auto w-full bg-slate-50 dark:bg-slate-950 shadow-2xl relative">
+
+    <!-- ==================== HEADER BAR ==================== -->
+    <header class="shrink-0 bg-gradient-to-r from-slate-900 via-blue-900 to-cyan-700 text-white px-3.5 pt-2.5 pb-2 shadow-lg z-20">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- LOGO HEADER SVG dengan list putih tebal di sisi pinggir -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="50" height="50" fill="none" class="shrink-0 shadow-lg rounded-[11px]">
+            <rect x="3" y="3" width="114" height="114" rx="20" fill="#182235" stroke="#FFFFFF" stroke-width="5.5"/>
+            <path d="M24 56 L60 26 L78 41 V32 H87 V48.5 L96 56" stroke="#38BDF8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M34 55 V86" stroke="#38BDF8" stroke-width="5.5" stroke-linecap="round"/>
+            <rect x="44" y="76" width="10" height="16" rx="2.5" fill="#38BDF8"/>
+            <rect x="58" y="69" width="10" height="23" rx="2.5" fill="#FBBF24"/>
+            <rect x="72" y="61" width="10" height="31" rx="2.5" fill="#38BDF8"/>
+            <rect x="86" y="52" width="10" height="40" rx="2.5" fill="#FBBF24"/>
+            <g transform="translate(56, 56) rotate(-42)">
+              <rect x="-8" y="-22" width="4.5" height="10" rx="2" fill="#FBBF24"/>
+              <rect x="3.5" y="-22" width="4.5" height="10" rx="2" fill="#FBBF24"/>
+              <rect x="-14" y="-12" width="28" height="5.5" rx="2.5" fill="#FFFFFF"/>
+              <path d="M-11 -6.5 H11 V3 C11 9.5 6 14 0 14 C-6 14 -11 9.5 -11 3 Z" fill="#38BDF8" stroke="#FBBF24" stroke-width="2.5"/>
+              <rect x="-4" y="14" width="8" height="6" rx="2" fill="#FBBF24"/>
+            </g>
+            <path d="M44 69 C32 80, 32 92, 46 92 H52" stroke="#38BDF8" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>
+
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight leading-tight truncate">
+              INFORMASI TDL PLN
+            </h1>
+            <p class="text-[11px] text-cyan-100/90 font-medium truncate">
+              TR (450VA–197kVA) • TM (240kVA–2MVA)
+            </p>
+            <p id="headerSettingInfo" class="text-[9.5px] text-amber-300 font-semibold truncate">
+              PBJ-TL/PPJ Umum 9% • Ind 3% • Sos/Pem 0% • Adm Rp 3.500
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="openSettingsModal()" title="Setting PBJ-TL/PPJ & Admin Bank"
+            class="glass-pill w-8 h-8 rounded-lg flex items-center justify-center text-xs hover:bg-white/25 active:scale-95 transition text-amber-300">
+            <i class="fa-solid fa-gear"></i>
+          </button>
+          <button type="button" onclick="refreshAllData()" title="Refresh Data"
+            class="glass-pill w-8 h-8 rounded-lg flex items-center justify-center text-xs hover:bg-white/25 active:scale-95 transition">
+            <i id="refreshIcon" class="fa-solid fa-rotate"></i>
+          </button>
+          <button type="button" onclick="toggleTheme()" title="Ganti Tema Terang / Gelap"
+            class="glass-pill w-8 h-8 rounded-lg flex items-center justify-center text-xs hover:bg-white/25 active:scale-95 transition">
+            <i id="themeIcon" class="fa-solid fa-moon"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Keterangan Kecil Simulasi pada Header -->
+      <p class="mt-1.5 text-[9.5px] italic text-amber-100/95 leading-snug bg-black/20 rounded-md px-2 py-1">
+        *berikut hanya simulasi dan nominal mungkin bisa jadi berbeda karena hanya bersifat perkiraan
+      </p>
+
+      <!-- Counter Pengunjung Harian & Bulanan -->
+      <div class="mt-1.5 grid grid-cols-3 gap-1.5 text-[11px]">
+        <div class="glass-pill rounded-lg px-2 py-1 flex items-center justify-between">
+          <span class="text-cyan-100 flex items-center gap-1"><i class="fa-regular fa-eye text-amber-300"></i> Hari Ini</span>
+          <strong id="cntToday" class="text-white font-extrabold text-xs">...</strong>
+        </div>
+        <div class="glass-pill rounded-lg px-2 py-1 flex items-center justify-between">
+          <span class="text-cyan-100 flex items-center gap-1"><i class="fa-regular fa-calendar-check text-emerald-300"></i> Bulan Ini</span>
+          <strong id="cntMonth" class="text-white font-extrabold text-xs">...</strong>
+        </div>
+        <div class="glass-pill rounded-lg px-2 py-1 flex items-center justify-between">
+          <span class="text-cyan-100 flex items-center gap-1"><i class="fa-solid fa-chart-line text-sky-300"></i> Total</span>
+          <strong id="cntTotal" class="text-white font-extrabold text-xs">...</strong>
+        </div>
+      </div>
+
+      <!-- Desktop Top Navigation -->
+      <div class="hidden sm:grid grid-cols-4 gap-2 mt-2">
+        <button type="button" onclick="switchTab('tdl')" id="deskTab-tdl" class="desk-tab py-1.5 rounded-lg text-xs font-bold transition bg-white text-blue-900 shadow">
+          <i class="fa-solid fa-bolt mr-1"></i> INFO TDL
+        </button>
+        <button type="button" onclick="switchTab('rm')" id="deskTab-rm" class="desk-tab py-1.5 rounded-lg text-xs font-bold transition glass-pill text-white hover:bg-white/20">
+          <i class="fa-solid fa-gauge-high mr-1"></i> CEK ENERGI MIN
+        </button>
+        <button type="button" onclick="switchTab('token')" id="deskTab-token" class="desk-tab py-1.5 rounded-lg text-xs font-bold transition glass-pill text-white hover:bg-white/20">
+          <i class="fa-solid fa-coins mr-1"></i> BELI TOKEN
+        </button>
+        <button type="button" onclick="switchTab('simulasi')" id="deskTab-simulasi" class="desk-tab py-1.5 rounded-lg text-xs font-bold transition glass-pill text-white hover:bg-white/20">
+          <i class="fa-solid fa-plug-circle-plus mr-1"></i> SIMULASI
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== SPLASH LOADING AWAL (FOTO SKETSA) ==================== -->
+    <div id="splashLoader" class="absolute inset-0 bg-gradient-to-b from-slate-950 via-blue-950/95 to-slate-900 backdrop-blur-md z-50 flex flex-col items-center justify-center text-white px-6 text-center">
+      <div class="splash-pulse p-1.5 rounded-2xl bg-white/15 border border-cyan-300/40 shadow-2xl mb-3">
+        <img
+          src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCABYAEsDASIAAhEBAxEB/8QAHAAAAgIDAQEAAAAAAAAAAAAABQYEBwABAwII/8QAOBAAAQMDAgMGAwYFBQAAAAAAAQIDBAAFERIhBjFBEyJRYXGBFJGxByMyQsHRFTNSofAkYnLh8f/EABUBAQEAAAAAAAAAAAAAAAAAAAAB/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8AvYVutJO1aUrSCfCg2Tihk+/W22gmTKbQQM4zvilTjbjRq3aIMd9TS1gKecA7yE55AHqelV25ebXcn3UtsuazuH5ZK0oH9WnqfUnJ8KC2mePLA88poT2gtI1YJwT6ZqMPtIsSpHYoeUtecYSKrFrhKE+4iRDnKkFxI/mDCz1JAP8A4KDzo79ruT65IUlQONKyCcdKD6EgX+33AhLT+h3GS06NCvkeftRIEHka+dYE+ZGkNmGXXGlaiWwo5GOqB0PkKfeG+OJLEpuFd1JKVp1Icx09etBZ1armh0Lxg5BGQa95oMSdqg3aeLdDLxSVHOAM46E8+mwNTU8qA8ZyFxOE7jIb0hTbROVH6efhQUVfEv3S+uPTX+yMtal61HP5cgenIUNdMq1OhiISp0Mhx0oGQNzgegxQ1x9Uic0l3W46pYwemTywBTZJskqNcIbsua3HbkqDS0DchIBwT5cxUAiJOu7krtlP/D5IBKdlEnfc9Bjep8uVbVOIMx2RKUEhahkp8xz3386abvwk8LeiRbSxLbKO6ltQyrulPzGfeki/QCvih1xCktxntCwgnGgFIAB9CCPagZWZdvhPG7LQG1IaQmPHSCQjyHrjHpk1q4SUXlxt+GQ060NTOkcjnVv7Ej2oU1Hckx7mpRIXEU4rs1DdIxsf7gUEhXCUwCAF6UFOCOhGP3NB9AcDXX46zNtqzqZPZgHmkYzj6j2pr1VWv2byTJlz38YSshRH+7/PrT8pS1KJBwM1ROTS1x0lTvDL0ZLYc+IWhooJI1AnfcelMqeVBeKI7ki1FDX4yrSDnGnIIz7c6CleH+G0tSJsxlRdMeQiLFW5glLiykZxyOnVv6UavLK4D/ZC1Trg7qJ7RUjGodMA5zn0xRKKhMK2KaiRwHGZiX1NBX4lJUNQBPU70xPXKFdWeyW6zHfQnGH06TjzSrGfaoKrE9Nte+JbtrsBYGVp1YXpzjcpOknyIBpj4ociPssJlst9qEfdvZ5eeRv9akrtsa4zk22CW321LCpknSNGAchCANj5n2zucceL7Kp3iOM33nmlJwkKxuoA9NgTsfpQKcdLjKA6qKkJKdCnQ+vC0+J1AHPzFCbu7JYnNMLUkNlpKklAACk+O3p86si1cEuRXESbUtbSCSX29SiheRyKVfvtUG/2NiRfLZDjtJQ6tHeKW86lasAkfPegdPs6iojcKR1FBC3VKcJVz3P7YprJAPOuMGA1bbe1HaACGkhKa0c5NUFU8q4TYqZcZTSlLRncLQcKSRyIrunlQ+4Xy22xJ+KlIQrfujc/IcvegQrZEWy5NDhUpTc11OpW5ODzNHvhGJbSY/wzasjfXuB50EjXdp66zVp/kyliUySMZQrb9P71IupuU2K0LO+2y4k5WpwEhQ8NiPnUAn+MybDO+BbtjKmGXFa3skLVucHlyx8qx2eviWTqajPR5cZ1Km3SRpSOivPvePiRXBauIH0f6xNsfX+FTaXA2rPTpuPeu9ivLzU74RVqebU+spU4MFo432OaAo/cL/FZIVGjg4xqQ8Rq9iP1rxwrCfn8TyrhL0ksBKEBOSlGAe6CeZySSfHNe75cUwIz0p5eGWEFR8/Ae5xS1wnxldey0ttMBs5JSU5yeeomgt51We6OlRFIOo70GhXmbKGNSQpXLKPp/wB0YQHdA1KUTjfIFUDbq5K0rUnWs55KV3UjpgCkl+E/dbiqO6oKZStRWgclJQM49CcZ8d6dHS8yCTkhhwtrGPyndKqHW+M23eH8YKvvUEf8sKHzAoAM2K6uBEksD71hAGfEeFSrHxTaVNrjy3OycH4k55UVjJS0gsLGxyAKS+I+EmZLpdZJQ9zCknFQF59p4dutzZeQ6tISdRIXjP8AnOp82VbrPCQW5TfPYk5JAqr12W+sFLKH1r/p1Ci7FhXBY/iN8kKeUgfdtHkT0AHiaCFxLfZF9lGG0FJhsjtF521nxPkB9aYeHLeWYiXCkJWUgAKHU0Et8FcmPKkrT948vRkeJO/6D2qxLbACZzUdIOlpAWr15AUBy2xQwtpAGVY3Vjc0XU5hRFcIbOH1KP5RgVIWjvmqOjkJK5C16QUuI0rB6kcqAzLQ8zMTJayFDCFKG/I5Sr9KysoOz9tMxBdQgtyEnDjfgfLy8Kgv2dyQ2e3YKiNgoHBrKyoBJszMAKfWJBI2CSokk+AHjS/Mt10uj/a/CLAGzTYBOgHbUT1UeVZWUDTbOFSxHYYDfcbUFKJGyiN6Yrda1trddWcLcOScch4VlZVBZLYQAAOXWuSvxHesrKD/2Q=="
+          alt="Loading Logo"
+          class="h-24 w-auto object-contain rounded-xl bg-white shadow-lg"
+        />
+      </div>
+      <div class="flex items-center gap-2 text-sm font-extrabold tracking-wide text-amber-300">
+        <i class="fa-solid fa-circle-notch fa-spin"></i>
+        <span>Memuat Informasi TDL PLN...</span>
+      </div>
+      <p class="text-[10px] text-slate-400 mt-3 font-semibold tracking-wider">Developed by SONY WAHYU_2026</p>
+    </div>
+
+    <!-- ==================== MAIN SCROLLABLE CONTENT ==================== -->
+    <main class="scroll-area px-3.5 py-3 space-y-3">
+
+      <!-- TAB 1: INFO TDL -->
+      <section id="tab-tdl" class="tab-panel tab-fade space-y-3">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-white flex items-center gap-1.5">
+              <span class="w-6 h-6 rounded-lg bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 flex items-center justify-center text-[11px]">
+                <i class="fa-solid fa-bolt"></i>
+              </span>
+              Informasi Tarif Dasar Listrik
+            </h2>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">TA TW IV 2026</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="tdlDaya" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">1. Pilih Daya Tersambung (TR & TM)</label>
+              <select id="tdlDaya" onchange="syncTdlKategori(); renderInfoTdlResult();"
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-cyan-500"></select>
+            </div>
+            <div>
+              <label for="tdlKategori" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1 flex items-center justify-between">
+                <span>2. Pilih Tarif / Golongan</span>
+                <span class="text-[9.5px] text-cyan-600 dark:text-cyan-400 font-semibold"><i class="fa-solid fa-lock text-[8px] mr-0.5"></i>Terkunci</span>
+              </label>
+              <select id="tdlKategori" onchange="onTarifUserChange('tdl', this.value); renderInfoTdlResult();"
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-cyan-500"></select>
+            </div>
+          </div>
+
+          <div id="tdlResultCard" class="rounded-2xl bg-gradient-to-br from-slate-900 via-blue-950 to-cyan-900 text-white p-4 shadow-md"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CEK ENERGI MINIMAL & ESTIMASI PEMBAYARAN -->
+      <section id="tab-rm" class="tab-panel tab-fade hidden space-y-3">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+              <span class="w-6 h-6 rounded-lg bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 flex items-center justify-center text-[11px]">
+                <i class="fa-solid fa-gauge-high"></i>
+              </span>
+              Cek Energi Minimal & Estimasi Tagihan
+            </h2>
+            <span id="rmBadgeParam" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300">40–720 JN</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="rmDaya" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">1. Pilih Daya Tersambung</label>
+              <select id="rmDaya" onchange="syncRmKategori(); calcRmPreview();"
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500"></select>
+            </div>
+            <div>
+              <label for="rmKategori" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1 flex items-center justify-between">
+                <span>2. Pilih Tarif / Golongan</span>
+                <span class="text-[9.5px] text-amber-600 dark:text-amber-400 font-semibold"><i class="fa-solid fa-lock text-[8px] mr-0.5"></i>Terkunci</span>
+              </label>
+              <select id="rmKategori" onchange="onTarifUserChange('rm', this.value); calcRmPreview();"
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500"></select>
+            </div>
+          </div>
+
+          <div id="rmHeroBox" class="grid grid-cols-2 gap-2.5"></div>
+          <div id="rmAlert720" class="hidden rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-300 dark:border-rose-700 p-2.5 text-[11px] text-rose-800 dark:text-rose-200 font-semibold leading-snug"></div>
+          <div id="rmDetailCard" class="rounded-2xl bg-slate-900 text-white p-3.5 shadow-md space-y-1.5 text-xs"></div>
+
+          <div class="pt-2 border-t border-dashed border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+              <i class="fa-solid fa-sliders text-amber-500 mr-1"></i> Cek Pemakaian Aktual Pelanggan (Opsional)
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <div>
+                <label for="rmKwhLwbp" class="block text-[10px] font-bold text-slate-500">kWh LWBP / Total</label>
+                <input id="rmKwhLwbp" type="number" min="0" step="1" value="0" oninput="calcRmPreview()"
+                  class="w-full mt-0.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-bold" />
+              </div>
+              <div id="wrapRmWbp">
+                <label for="rmKwhWbp" class="block text-[10px] font-bold text-orange-600 dark:text-orange-400">kWh WBP (Tarif Ganda)</label>
+                <input id="rmKwhWbp" type="number" min="0" step="1" value="0" oninput="calcRmPreview()"
+                  class="w-full mt-0.5 rounded-xl border border-orange-300 dark:border-orange-700 bg-orange-50/50 dark:bg-slate-800 px-2.5 py-2 text-xs font-bold" />
+              </div>
+              <div id="wrapRmKvarh" class="col-span-2 sm:col-span-1">
+                <label for="rmKvarh" class="block text-[10px] font-bold text-slate-500">kVArh Meter</label>
+                <input id="rmKvarh" type="number" min="0" step="1" value="0" oninput="calcRmPreview()"
+                  class="w-full mt-0.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-bold" />
+              </div>
+            </div>
+          </div>
+
+          <button type="button" onclick="copyRmSummary()"
+            class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white text-xs font-extrabold shadow-md active:scale-[0.99] transition flex items-center justify-center gap-2">
+            <i class="fa-regular fa-copy"></i> Salin Ringkasan Cek Energi Minimal
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 3: BELI TOKEN (DENGAN BATASAN JAM NYALA 720) -->
+      <section id="tab-token" class="tab-panel tab-fade hidden space-y-3">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+              <span class="w-6 h-6 rounded-lg bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300 flex items-center justify-center text-[11px]">
+                <i class="fa-solid fa-coins"></i>
+              </span>
+              Simulasi Pembelian Token Listrik
+            </h2>
+            <span id="tokBadgeParam" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-violet-100 text-violet-800 dark:bg-violet-900/40 dark:text-violet-300">Max 720 JN</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="tokPhasa" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">1. Phasa Prabayar</label>
+              <select id="tokPhasa" onchange="syncTokenDaya(); calcTokenPreview();"
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-violet-500">
+                <option value="1F" selected>1 Phasa (450 VA – 11 kVA)</option>
+                <option value="3F">3 Phasa (6.600 VA – 33 kVA)</option>
+              </select>
+            </div>
+            <div>
+              <label for="tokDaya" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">2. Daya Listrik</label>
+              <select id="tokDaya" onchange="syncTokenKategori(); calcTokenPreview();"
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-violet-500"></select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="tokKategori" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1 flex items-center justify-between">
+                <span>3. Tarif / Golongan</span>
+                <span class="text-[9.5px] text-violet-600 dark:text-violet-400 font-semibold"><i class="fa-solid fa-lock text-[8px] mr-0.5"></i>Terkunci</span>
+              </label>
+              <select id="tokKategori" onchange="onTarifUserChange('token', this.value); calcTokenPreview();"
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-violet-500"></select>
+            </div>
+            <div>
+              <label for="tokNominalSelect" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">4. Nominal Pembelian (Rupiah)</label>
+              <select id="tokNominalSelect" onchange="toggleCustomNominal(); calcTokenPreview();"
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-violet-500">
+                <option value="20000" selected>Rp 20.000</option>
+                <option value="50000">Rp 50.000</option>
+                <option value="100000">Rp 100.000</option>
+                <option value="200000">Rp 200.000</option>
+                <option value="500000">Rp 500.000</option>
+                <option value="1000000">Rp 1.000.000</option>
+                <option value="2000000">Rp 2.000.000</option>
+                <option value="5000000">Rp 5.000.000</option>
+                <option value="CUSTOM">Nominal Lain (Ketik Rupiah)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="wrapTokCustom" class="hidden">
+            <label for="tokNominalCustom" class="block text-[11px] font-bold text-violet-600 dark:text-violet-400 mb-1">Masukkan Rupiah Pembelian Token (Rp)</label>
+            <input id="tokNominalCustom" type="number" min="5000" step="1000" value="20000" oninput="calcTokenPreview()"
+              class="w-full rounded-xl border border-violet-300 dark:border-violet-700 bg-violet-50/50 dark:bg-slate-800 px-3 py-2 text-xs font-extrabold" />
+          </div>
+
+          <div id="tokenAlert720" class="hidden rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-300 dark:border-rose-700 p-2.5 text-[11px] text-rose-800 dark:text-rose-200 font-semibold leading-snug"></div>
+          <div id="tokenResultCard" class="rounded-2xl bg-gradient-to-br from-indigo-950 via-violet-900 to-slate-900 text-white p-4 shadow-md space-y-2.5"></div>
+
+          <button type="button" onclick="copyTokenSummary()"
+            class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white text-xs font-extrabold shadow-md active:scale-[0.99] transition flex items-center justify-center gap-2">
+            <i class="fa-regular fa-copy"></i> Salin Ringkasan Pembelian Token
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 4: SIMULASI BP & UJL -->
+      <section id="tab-simulasi" class="tab-panel tab-fade hidden space-y-3">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+              <span class="w-6 h-6 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 flex items-center justify-center text-[11px]">
+                <i class="fa-solid fa-plug-circle-plus"></i>
+              </span>
+              Simulasi Biaya BP & UJL PLN
+            </h2>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">Permen 27/2017</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="bpLayanan" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">1. Layanan</label>
+              <select id="bpLayanan" onchange="syncBpPhasaOptions(); calcBpUjlPreview();"
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2.5 text-xs font-semibold">
+                <option value="Prabayar" selected>Prabayar / Token</option>
+                <option value="Pascabayar">Pascabayar</option>
+              </select>
+            </div>
+            <div>
+              <label for="bpJenis" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">2. Jenis Permohonan</label>
+              <select id="bpJenis" onchange="syncBpPhasaOptions(); calcBpUjlPreview();"
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2.5 text-xs font-semibold">
+                <option value="Pasang Baru" selected>Pasang Baru (PB)</option>
+                <option value="Tambah Daya">Tambah Daya (TD)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label id="lblBpPhasa" for="bpPhasa" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">3. Phasa / Tegangan</label>
+              <select id="bpPhasa" onchange="syncBpDayaLists(); calcBpUjlPreview();"
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2.5 text-xs font-semibold"></select>
+            </div>
+            <div id="wrapDayaLama" class="hidden">
+              <label for="bpDayaLama" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">4. Daya Lama (Sesuai Range #3)</label>
+              <select id="bpDayaLama" onchange="onBpDayaLamaChange(); calcBpUjlPreview();"
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2.5 text-xs font-semibold"></select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label id="lblBpDayaBaru" for="bpDayaBaru" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">4. Daya Baru (Target)</label>
+              <select id="bpDayaBaru" onchange="syncBpKategori(); calcBpUjlPreview();"
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2.5 text-xs font-semibold"></select>
+              <p id="hintBpDayaBaru" class="hidden text-[9.5px] text-teal-600 dark:text-teal-400 mt-1 font-medium"></p>
+            </div>
+            <div>
+              <label for="bpKategori" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1 flex items-center justify-between">
+                <span id="lblBpKategori">5. Tarif / Golongan</span>
+                <span class="text-[9.5px] text-emerald-600 dark:text-emerald-400 font-semibold"><i class="fa-solid fa-lock text-[8px] mr-0.5"></i>Terkunci</span>
+              </label>
+              <select id="bpKategori" onchange="onTarifUserChange('simulasi', this.value); calcBpUjlPreview();"
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2.5 text-xs font-semibold"></select>
+            </div>
+          </div>
+
+          <div id="wrapBpToken">
+            <label for="bpTokenSelect" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Token Perdana (Khusus Prabayar)</label>
+            <select id="bpTokenSelect" onchange="calcBpUjlPreview()"
+              class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-semibold">
+              <option value="20000" selected>Rp 20.000 (Minimal)</option>
+              <option value="50000">Rp 50.000</option>
+              <option value="100000">Rp 100.000</option>
+              <option value="200000">Rp 200.000</option>
+              <option value="500000">Rp 500.000</option>
+            </select>
+          </div>
+
+          <div id="bpPreviewBox" class="rounded-2xl bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900 text-white p-4 shadow-md space-y-2"></div>
+
+          <button type="button" onclick="copyBpSummary()"
+            class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-extrabold shadow-md active:scale-[0.99] transition flex items-center justify-center gap-2">
+            <i class="fa-regular fa-copy"></i> Salin Ringkasan Simulasi BP & UJL
+          </button>
+        </div>
+      </section>
+
+      <!-- WATERMARK FOOTER -->
+      <footer class="pt-1 pb-2 text-center">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-200/90 dark:bg-slate-800 text-[10px] font-extrabold tracking-wider text-slate-700 dark:text-slate-300">
+          <i class="fa-solid fa-code text-cyan-600 dark:text-cyan-400"></i>
+          Developed by SONY WAHYU_2026
+        </span>
+      </footer>
+    </main>
+
+    <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
+    <nav class="sm:hidden shrink-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-1.5 py-1.5 grid grid-cols-4 gap-1 z-20 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+      <button type="button" onclick="switchTab('tdl')" id="mobTab-tdl" class="mob-tab flex flex-col items-center justify-center py-1 rounded-xl text-blue-700 dark:text-cyan-400 bg-blue-50 dark:bg-slate-800 font-bold transition">
+        <i class="fa-solid fa-bolt text-sm"></i>
+        <span class="text-[9.5px] mt-0.5 leading-tight">INFO TDL</span>
+      </button>
+      <button type="button" onclick="switchTab('rm')" id="mobTab-rm" class="mob-tab flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 dark:text-slate-400 font-medium transition">
+        <i class="fa-solid fa-gauge-high text-sm"></i>
+        <span class="text-[9.5px] mt-0.5 leading-tight">ENERGI MIN</span>
+      </button>
+      <button type="button" onclick="switchTab('token')" id="mobTab-token" class="mob-tab flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 dark:text-slate-400 font-medium transition">
+        <i class="fa-solid fa-coins text-sm"></i>
+        <span class="text-[9.5px] mt-0.5 leading-tight">BELI TOKEN</span>
+      </button>
+      <button type="button" onclick="switchTab('simulasi')" id="mobTab-simulasi" class="mob-tab flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 dark:text-slate-400 font-medium transition">
+        <i class="fa-solid fa-plug-circle-plus text-sm"></i>
+        <span class="text-[9.5px] mt-0.5 leading-tight">SIMULASI</span>
+      </button>
+    </nav>
+
+    <!-- ==================== MODAL SETTING PBJ-TL/PPJ & ADMIN BANK ==================== -->
+    <div id="settingsModal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 flex items-center justify-center p-3.5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-sm overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-700">
+        <div class="px-4 py-3 bg-gradient-to-r from-slate-900 via-blue-900 to-cyan-800 text-white flex items-center justify-between">
+          <h3 class="text-xs sm:text-sm font-extrabold flex items-center gap-2">
+            <i class="fa-solid fa-gear text-amber-300"></i> Setting PBJ-TL (PPJ) & Admin Bank
+          </h3>
+          <button type="button" onclick="closeSettingsModal()" class="w-7 h-7 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center text-xs">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <form id="formSettings" onsubmit="submitSettingsForm(event)" class="p-4 space-y-3 text-xs">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="setPpj" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">PBJ-TL / PPJ Umum (%)</label>
+              <div class="relative">
+                <input id="setPpj" type="number" step="0.5" min="0" max="25" required
+                  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 pr-7 text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+                <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 font-bold">%</span>
+              </div>
+              <p class="text-[9.5px] text-slate-400 mt-0.5">RT, Bisnis, Multiguna</p>
+            </div>
+            <div>
+              <label for="setPpjIndustri" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">PBJ-TL Industri (%)</label>
+              <div class="relative">
+                <input id="setPpjIndustri" type="number" step="0.5" min="0" max="25" required
+                  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 pr-7 text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+                <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 font-bold">%</span>
+              </div>
+              <p class="text-[9.5px] text-slate-400 mt-0.5">Khusus Industri (def. 3%)</p>
+            </div>
+          </div>
+
+          <div>
+            <label for="setAdminBank" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Biaya Admin Bank / Loket (Rupiah)</label>
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold">Rp</span>
+              <input id="setAdminBank" type="number" step="500" min="0" required
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 pl-9 pr-3 py-2 text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+            </div>
+          </div>
+
+          <div class="rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 px-2.5 py-1.5 text-[10px] text-emerald-800 dark:text-emerald-300">
+            <i class="fa-solid fa-shield-halved mr-1"></i> Tarif <b>Sosial</b> & <b>Pemerintahan</b> otomatis <b>0%</b> (bebas PBJ-TL / PPJ).
+          </div>
+
+          <button type="button" onclick="resetSettingsDefault()" class="text-[11px] font-bold text-cyan-600 dark:text-cyan-400 hover:underline">
+            <i class="fa-solid fa-rotate-left mr-1"></i>Reset Default (Umum 9%, Industri 3%, Adm 3.500)
+          </button>
+
+          <button id="btnSaveSettings" type="submit"
+            class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white text-xs font-extrabold shadow-md active:scale-[0.99] transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-check"></i> Simpan Pengaturan
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toastWrap" class="hidden fixed bottom-16 sm:bottom-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-sm">
+      <div id="toastBox" class="toast-anim rounded-xl px-3.5 py-2.5 shadow-2xl text-white text-xs font-bold flex items-center gap-2.5">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-base"></i>
+        <span id="toastMsg" class="leading-snug">Berhasil!</span>
+      </div>
+    </div>
+  </div>
+  <!-- ==================== INLINE APPLICATION LOGIC (GITHUB PAGES / FETCH API) ==================== -->
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzj2sKuVTYSDiscqYR_UDrRqicTJGaMB5EXflqx3TYGBj7p1CT_GGfX_bazDow296a7xg/exec';
+
+    const CATEGORY_ORDER = [
+      'RUMAH TANGGA SUBSIDI', 'RUMAH TANGGA NON-SUBSIDI', 'BISNIS',
+      'SOSIAL', 'INDUSTRI', 'PEMERINTAHAN', 'PEMERINTAHAN (PJU)', 'MULTIGUNA'
+    ];
+
+    const STATE = {
+      tdlList: [],
+      dayaList: [],
+      config: {
+        PPJ_PERSEN: 9,
+        PPJ_INDUSTRI_PERSEN: 3,
+        ADMIN_BANK: 3500,
+        JAM_NYALA_MIN: 40,
+        JAM_NYALA_MAX: 720,
+        BATAS_COS_PHI: 0.85,
+        PRABAYAR_1F_MIN_VA: 450,
+        PRABAYAR_1F_MAX_VA: 11000,
+        PRABAYAR_3F_MIN_VA: 6600,
+        PRABAYAR_3F_MAX_VA: 33000
+      },
+      lockedKat: {
+        tdl: 'RUMAH TANGGA SUBSIDI',
+        rm: 'RUMAH TANGGA SUBSIDI',
+        token: 'RUMAH TANGGA SUBSIDI',
+        simulasi: 'RUMAH TANGGA SUBSIDI'
+      },
+      visitor: { today: 0, month: 0, total: 0 },
+      lastRmCalc: null,
+      lastTokenCalc: null,
+      lastBpCalc: null,
+      geoTriggered: false
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const fmtRp = (n, dec = 0) => 'Rp ' + (Number(n) || 0).toLocaleString('id-ID', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    const fmtNum = (n, dec = 0) => (Number(n) || 0).toLocaleString('id-ID', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    const fmtDayaLabel = (va) => {
+      const v = Number(va) || 0;
+      if (v >= 1000000) return (v / 1000000).toLocaleString('id-ID', { maximumFractionDigits: 2 }) + ' MVA (' + fmtNum(v / 1000) + ' kVA)';
+      if (v >= 6600) return (v / 1000).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + ' kVA';
+      return fmtNum(v) + ' VA';
+    };
+
+    const is1Phasa = (d) => String(d.fasa || '').includes('1Φ');
+    const is3PhasaTR = (d) => d.tegangan === 'TR' && String(d.fasa || '').includes('3Φ');
+
+    // Helper API Fetch (GET & POST bebas CORS untuk Google Apps Script)
+    async function apiGet(action = 'init') {
+      const url = API_URL + '?action=' + encodeURIComponent(action) + '&t=' + Date.now();
+      const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json();
+    }
+
+    async function apiPost(action, payload) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, payload })
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json();
+    }
+
+    function getEffectivePpjPct(kategori) {
+      const k = String(kategori || '').toUpperCase();
+      if (k.includes('SOSIAL') || k.includes('PEMERINTAHAN')) return 0;
+      if (k.includes('INDUSTRI')) return Number(STATE.config.PPJ_INDUSTRI_PERSEN) || 0;
+      return Number(STATE.config.PPJ_PERSEN) || 0;
+    }
+
+    function getCategoryRank(kat) {
+      const idx = CATEGORY_ORDER.indexOf(String(kat || '').toUpperCase().trim());
+      return idx === -1 ? 999 : idx;
+    }
+
+    function getMaxKwh720(dayaVa) {
+      const jamMax = Number(STATE.config.JAM_NYALA_MAX) || 720;
+      return (Number(dayaVa) / 1000) * jamMax;
+    }
+
+    function getPrabayarDayaList(phasa) {
+      if (phasa === '1F') {
+        return STATE.dayaList.filter(d => is1Phasa(d) && d.dayaVa >= STATE.config.PRABAYAR_1F_MIN_VA && d.dayaVa <= STATE.config.PRABAYAR_1F_MAX_VA);
+      }
+      return STATE.dayaList.filter(d => is3PhasaTR(d) && d.dayaVa >= STATE.config.PRABAYAR_3F_MIN_VA && d.dayaVa <= STATE.config.PRABAYAR_3F_MAX_VA);
+    }
+
+    function getAllPrabayarDayaList() {
+      return STATE.dayaList.filter(d =>
+        (is1Phasa(d) && d.dayaVa >= STATE.config.PRABAYAR_1F_MIN_VA && d.dayaVa <= STATE.config.PRABAYAR_1F_MAX_VA) ||
+        (is3PhasaTR(d) && d.dayaVa >= STATE.config.PRABAYAR_3F_MIN_VA && d.dayaVa <= STATE.config.PRABAYAR_3F_MAX_VA)
+      );
+    }
+
+    function getValidTarifsForDaya(dayaVa) {
+      const va = Number(dayaVa);
+      return STATE.tdlList
+        .filter(t => !(t.kategori === 'RUMAH TANGGA SUBSIDI' && va !== 450 && va !== 900) && va >= t.dayaMin && va <= t.dayaMax)
+        .sort((a, b) => (getCategoryRank(a.kategori) - getCategoryRank(b.kategori)) || (a.tarifLwbp - b.tarifLwbp));
+    }
+
+    const findDayaRecord = (va) => STATE.dayaList.find(d => d.dayaVa === Number(va)) || null;
+    const findTarifById = (id) => STATE.tdlList.find(t => t.id === id) || null;
+    const buildDayaOptions = (list) => list.map(d => `<option value="${d.dayaVa}">[${d.tegangan}] ${fmtDayaLabel(d.dayaVa)} (${d.fasa})</option>`).join('');
+    const buildTarifOptions = (list) => list.map(t => `<option value="${t.id}">${t.kategori} — ${t.golongan} (${fmtRp(t.tarifLwbp, 2)}/kWh)</option>`).join('');
+
+    function onTarifUserChange(tabKey, tarifId) {
+      const t = findTarifById(tarifId);
+      if (t) STATE.lockedKat[tabKey] = t.kategori;
+    }
+
+    function applyLockedTarifSelect(selectEl, validList, tabKey) {
+      if (!selectEl) return;
+      selectEl.innerHTML = buildTarifOptions(validList);
+      if (!validList.length) return;
+      const locked = STATE.lockedKat[tabKey];
+      let match = validList.find(t => t.kategori === locked);
+      if (!match && locked === 'RUMAH TANGGA SUBSIDI') match = validList.find(t => t.kategori === 'RUMAH TANGGA NON-SUBSIDI');
+      if (!match && locked === 'PEMERINTAHAN (PJU)') match = validList.find(t => t.kategori === 'PEMERINTAHAN');
+      selectEl.value = match ? match.id : validList[0].id;
+    }
+
+    function updateHeaderSettingUI() {
+      const el = $('headerSettingInfo');
+      if (el) el.textContent = `PBJ-TL/PPJ Umum ${STATE.config.PPJ_PERSEN}% • Ind ${STATE.config.PPJ_INDUSTRI_PERSEN}% • Sos/Pem 0% • Adm ${fmtRp(STATE.config.ADMIN_BANK, 0)}`;
+    }
+
+    function copyTextSafe(text, successMsg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg, 'success')).catch(() => fallbackCopyText(text, successMsg));
+      } else {
+        fallbackCopyText(text, successMsg);
+      }
+    }
+
+    function fallbackCopyText(text, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(ok ? successMsg : 'Gagal menyalin teks.', ok ? 'success' : 'error');
+      } catch (err) {
+        showToast('Browser tidak mendukung salin otomatis.', 'error');
+      }
+    }
+
+    // ==================== GPS NATIVE PRESISI TINGGI + ANTI-DUPLIKAT ====================
+    function getOrCreateDeviceId() {
+      try {
+        let id = localStorage.getItem('tdlDeviceId');
+        if (!id) {
+          id = 'DV-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+          localStorage.setItem('tdlDeviceId', id);
+        }
+        return id;
+      } catch (e) {
+        return 'DV-ANON';
+      }
+    }
+
+    function getDeviceSummary() {
+      const ua = navigator.userAgent || '';
+      const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+      let os = 'Desktop';
+      if (/Android/i.test(ua)) os = 'Android';
+      else if (/iPhone|iPad|iPod/i.test(ua)) os = 'iOS';
+      else if (/Windows/i.test(ua)) os = 'Windows';
+      else if (/Mac/i.test(ua)) os = 'macOS';
+      return (isMobile ? 'HP ' : 'PC ') + os + ' (' + window.innerWidth + 'x' + window.innerHeight + ')';
+    }
+
+    function haversineClient(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const toRad = (deg) => deg * Math.PI / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function shouldSkipLocalGeo(lat, lng, isGps) {
+      try {
+        const raw = localStorage.getItem('tdlLastGeo');
+        if (!raw) return false;
+        const prev = JSON.parse(raw);
+        if (!prev || typeof prev.lat !== 'number' || typeof prev.lng !== 'number') return false;
+        if (!prev.isGps && isGps) return false;
+        const dist = haversineClient(prev.lat, prev.lng, lat, lng);
+        const threshold = isGps ? 150 : 2000;
+        return dist <= threshold;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function saveLocalLastGeo(lat, lng, isGps) {
+      try {
+        localStorage.setItem('tdlLastGeo', JSON.stringify({ lat, lng, isGps, ts: Date.now() }));
+      } catch (e) {}
+    }
+
+    function getSharpGpsPosition() {
+      return new Promise((resolve) => {
+        if (!navigator.geolocation) return resolve(null);
+        let bestPos = null;
+        let done = false;
+        let watchId = null;
+
+        const finish = (pos) => {
+          if (done) return;
+          done = true;
+          if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+          clearTimeout(timer);
+          resolve(pos);
+        };
+
+        const timer = setTimeout(() => finish(bestPos), 8000);
+
+        try {
+          watchId = navigator.geolocation.watchPosition(
+            (pos) => {
+              if (!pos || !pos.coords) return;
+              const acc = Number(pos.coords.accuracy) || 9999;
+              if (!bestPos || acc < (Number(bestPos.coords.accuracy) || 9999)) {
+                bestPos = pos;
+              }
+              if (acc <= 25) finish(bestPos);
+            },
+            () => finish(bestPos),
+            { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 }
+          );
+        } catch (e) {
+          finish(null);
+        }
+      });
+    }
+
+    async function getFallbackIpGeo() {
+      const providers = [
+        {
+          url: 'https://ipwho.is/',
+          parse: (d) => d && d.success !== false ? {
+            lat: d.latitude, lng: d.longitude, city: d.city, region: d.region,
+            country: d.country, isp: (d.connection && d.connection.isp) || ''
+          } : null
+        },
+        {
+          url: 'https://get.geojs.io/v1/ip/geo.json',
+          parse: (d) => d && d.latitude ? {
+            lat: Number(d.latitude), lng: Number(d.longitude), city: d.city, region: d.region,
+            country: d.country, isp: d.organization_name || ''
+          } : null
+        },
+        {
+          url: 'https://ipapi.co/json/',
+          parse: (d) => d && d.latitude ? {
+            lat: d.latitude, lng: d.longitude, city: d.city, region: d.region,
+            country: d.country_name, isp: d.org || ''
+          } : null
+        }
+      ];
+
+      for (const p of providers) {
+        try {
+          const res = await fetch(p.url, { cache: 'no-store' });
+          if (!res.ok) continue;
+          const json = await res.json();
+          const info = p.parse(json);
+          if (info && info.lat && info.lng) return info;
+        } catch (err) {}
+      }
+      return null;
+    }
+
+    async function trackVisitorGeoAccurate() {
+      if (STATE.geoTriggered) return;
+      STATE.geoTriggered = true;
+
+      const deviceId = getOrCreateDeviceId();
+      const device = getDeviceSummary();
+
+      // 1. GPS Native High-Accuracy (langsung bekerja penuh di GitHub Pages HTTPS)
+      const gpsPos = await getSharpGpsPosition();
+      if (gpsPos && gpsPos.coords) {
+        const lat = Number(gpsPos.coords.latitude);
+        const lng = Number(gpsPos.coords.longitude);
+        const acc = Math.round(Number(gpsPos.coords.accuracy) || 0);
+        if (shouldSkipLocalGeo(lat, lng, true)) return;
+
+        try {
+          await apiPost('logGeo', {
+            lat, lng, city: '', region: '', country: '',
+            isp: 'GPS Perangkat',
+            method: 'GPS_AKURAT (±' + acc + 'm)',
+            device, deviceId
+          });
+          saveLocalLastGeo(lat, lng, true);
+        } catch (err) {}
+        return;
+      }
+
+      // 2. Cadangan IP Geolocation jika GPS ditolak/tidak aktif
+      const ipInfo = await getFallbackIpGeo();
+      if (ipInfo && ipInfo.lat && ipInfo.lng) {
+        const lat = Number(ipInfo.lat);
+        const lng = Number(ipInfo.lng);
+        if (shouldSkipLocalGeo(lat, lng, false)) return;
+
+        try {
+          await apiPost('logGeo', {
+            lat, lng,
+            city: ipInfo.city || '',
+            region: ipInfo.region || '',
+            country: ipInfo.country || '',
+            isp: ipInfo.isp || '',
+            method: 'IP_GEO',
+            device, deviceId
+          });
+          saveLocalLastGeo(lat, lng, false);
+        } catch (err) {}
+      }
+    }
+
+    // ==================== INITIALIZATION ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        if (localStorage.getItem('tdlTheme') === 'dark') {
+          document.documentElement.classList.add('dark');
+          const ti = $('themeIcon');
+          if (ti) ti.className = 'fa-solid fa-sun text-amber-300';
+        }
+      } catch (e) {}
+      loadAppData(false);
+    });
+
+    async function loadAppData(isRefresh = false) {
+      try {
+        const res = await apiGet(isRefresh ? 'refresh' : 'init');
+        if ($('splashLoader')) $('splashLoader').classList.add('hidden');
+        if ($('refreshIcon')) $('refreshIcon').classList.remove('fa-spin');
+
+        if (!res || !res.ok) {
+          showToast(res ? res.message : 'Gagal terhubung ke server', 'error');
+          return;
+        }
+
+        STATE.tdlList = res.tdlList || [];
+        STATE.dayaList = (res.dayaList || []).sort((a, b) => a.dayaVa - b.dayaVa);
+        STATE.config = Object.assign(STATE.config, res.config || {});
+        STATE.visitor = res.visitor || STATE.visitor;
+
+        if ($('cntToday')) $('cntToday').textContent = fmtNum(STATE.visitor.today);
+        if ($('cntMonth')) $('cntMonth').textContent = fmtNum(STATE.visitor.month);
+        if ($('cntTotal')) $('cntTotal').textContent = fmtNum(STATE.visitor.total);
+
+        updateHeaderSettingUI();
+        initTabTdl();
+        initTabRm();
+        initTabToken();
+        initTabSimulasi();
+
+        if (!isRefresh) {
+          setTimeout(trackVisitorGeoAccurate, 800);
+        } else {
+          showToast('Data berhasil diperbarui!', 'success');
+        }
+      } catch (err) {
+        if ($('splashLoader')) $('splashLoader').classList.add('hidden');
+        if ($('refreshIcon')) $('refreshIcon').classList.remove('fa-spin');
+        showToast('Gagal memuat data: ' + err.message, 'error');
+      }
+    }
+
+    function refreshAllData() {
+      if ($('refreshIcon')) $('refreshIcon').classList.add('fa-spin');
+      showToast('Menyegarkan data...', 'info');
+      loadAppData(true);
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('tdlTheme', isDark ? 'dark' : 'light'); } catch (e) {}
+      if ($('themeIcon')) $('themeIcon').className = isDark ? 'fa-solid fa-sun text-amber-300' : 'fa-solid fa-moon';
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+      if ($('tab-' + name)) $('tab-' + name).classList.remove('hidden');
+
+      document.querySelectorAll('.mob-tab').forEach(b => {
+        b.className = 'mob-tab flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 dark:text-slate-400 font-medium transition';
+      });
+      if ($('mobTab-' + name)) {
+        $('mobTab-' + name).className = 'mob-tab flex flex-col items-center justify-center py-1 rounded-xl text-blue-700 dark:text-cyan-400 bg-blue-50 dark:bg-slate-800 font-bold transition';
+      }
+
+      document.querySelectorAll('.desk-tab').forEach(b => {
+        b.className = 'desk-tab py-1.5 rounded-lg text-xs font-bold transition glass-pill text-white hover:bg-white/20';
+      });
+      if ($('deskTab-' + name)) {
+        $('deskTab-' + name).className = 'desk-tab py-1.5 rounded-lg text-xs font-bold transition bg-white text-blue-900 shadow';
+      }
+    }
+
+    // ==================== MODAL SETTING (RODA GIGI) ====================
+    function openSettingsModal() {
+      $('setPpj').value = STATE.config.PPJ_PERSEN;
+      $('setPpjIndustri').value = STATE.config.PPJ_INDUSTRI_PERSEN;
+      $('setAdminBank').value = STATE.config.ADMIN_BANK;
+      $('settingsModal').classList.remove('hidden');
+    }
+    function closeSettingsModal() { $('settingsModal').classList.add('hidden'); }
+    function resetSettingsDefault() {
+      $('setPpj').value = 9;
+      $('setPpjIndustri').value = 3;
+      $('setAdminBank').value = 3500;
+    }
+
+    async function submitSettingsForm(e) {
+      e.preventDefault();
+      const ppjVal = Number($('setPpj').value);
+      const ppjIndVal = Number($('setPpjIndustri').value);
+      const admVal = Number($('setAdminBank').value);
+      const btn = $('btnSaveSettings');
+      setBtnLoading(btn, true, 'Loading...');
+
+      try {
+        const res = await apiPost('saveSettings', {
+          ppjPersen: ppjVal,
+          ppjIndustriPersen: ppjIndVal,
+          adminBank: admVal
+        });
+        setBtnLoading(btn, false, '<i class="fa-solid fa-check"></i> Simpan Pengaturan');
+        if (res && res.ok) {
+          STATE.config = Object.assign(STATE.config, res.config || { PPJ_PERSEN: ppjVal, PPJ_INDUSTRI_PERSEN: ppjIndVal, ADMIN_BANK: admVal });
+          updateHeaderSettingUI();
+          renderInfoTdlResult();
+          calcRmPreview();
+          calcTokenPreview();
+          closeSettingsModal();
+          showToast(res.message, 'success');
+        } else {
+          showToast(res ? res.message : 'Gagal menyimpan pengaturan', 'error');
+        }
+      } catch (err) {
+        setBtnLoading(btn, false, '<i class="fa-solid fa-check"></i> Simpan Pengaturan');
+        showToast('Error: ' + err.message, 'error');
+      }
+    }
+
+    // ==================== TAB 1: INFO TDL ====================
+    function initTabTdl() {
+      $('tdlDaya').innerHTML = buildDayaOptions(STATE.dayaList);
+      $('tdlDaya').selectedIndex = 0;
+      syncTdlKategori();
+      renderInfoTdlResult();
+    }
+    function syncTdlKategori() {
+      applyLockedTarifSelect($('tdlKategori'), getValidTarifsForDaya($('tdlDaya').value), 'tdl');
+    }
+
+    function renderInfoTdlResult() {
+      const va = Number($('tdlDaya').value);
+      const t = findTarifById($('tdlKategori').value);
+      const d = findDayaRecord(va);
+      const card = $('tdlResultCard');
+      if (!d || !t) { card.innerHTML = ''; return; }
+
+      const isGanda = t.skema === 'GANDA';
+      const lwbp = t.tarifLwbp;
+      const wbp = isGanda ? (lwbp * (t.faktorK || 1.4)) : (t.skema === 'LAYANAN_KHUSUS' ? lwbp : 0);
+      const kvarh = t.tarifKvarh || 0;
+      const jamMin = STATE.config.JAM_NYALA_MIN || 40;
+      const jamMax = STATE.config.JAM_NYALA_MAX || 720;
+      const rmKwh = d.dayaKva * jamMin;
+      const rmRp = rmKwh * lwbp;
+      const maxKwh720 = getMaxKwh720(va);
+      const maxRp720 = maxKwh720 * lwbp;
+      const ppjPct = getEffectivePpjPct(t.kategori);
+      const isSubsidi = t.status.includes('Subsidi') && !t.status.includes('Non');
+
+      card.innerHTML = `
+        <div class="flex items-start justify-between gap-2 pb-3 border-b border-white/15">
+          <div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-lg font-extrabold tracking-tight text-amber-300">${t.golongan}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isSubsidi ? 'bg-emerald-500/25 text-emerald-200' : 'bg-amber-500/25 text-amber-200'}">${t.status}</span>
+              ${isGanda ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-500/30 text-orange-200">TARIF GANDA</span>' : ''}
+            </div>
+            <p class="text-[11px] text-cyan-100 mt-0.5 font-medium">${t.kategori} • ${fmtDayaLabel(va)}</p>
+            <p class="text-[10px] text-slate-300 mt-0.5">${d.fasa} • Pembatas ${d.pembatas}</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-white/15 text-[11px] font-extrabold">${d.tegangan}</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 mt-3">
+          <div class="bg-white/10 rounded-xl p-2.5">
+            <div class="text-[10px] text-cyan-200">${isGanda ? 'Tarif LWBP' : 'Tarif Dasar / kWh'}</div>
+            <div class="text-base font-extrabold text-white mt-0.5">${fmtRp(lwbp, 2)}</div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-2.5">
+            <div class="text-[10px] text-orange-200">Tarif WBP</div>
+            <div class="text-base font-extrabold ${wbp > 0 ? 'text-amber-300' : 'text-slate-400'} mt-0.5">${wbp > 0 ? fmtRp(wbp, 2) : '—'}</div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-2.5">
+            <div class="text-[10px] text-emerald-200">Energi Min (${jamMin} JN)</div>
+            <div class="text-sm font-extrabold text-emerald-300 mt-0.5">${fmtNum(rmKwh, 1)} kWh</div>
+            <div class="text-[10px] text-slate-300">Rp. ${fmtNum(rmRp, 0)}</div>
+          </div>
+          <div class="bg-amber-500/15 border border-amber-400/30 rounded-xl p-2.5">
+            <div class="text-[10px] text-amber-200">Batas Max (${jamMax} JN)</div>
+            <div class="text-sm font-extrabold text-amber-300 mt-0.5">${fmtNum(maxKwh720, 1)} kWh</div>
+            <div class="text-[10px] text-amber-100/90">Rp. ${fmtNum(maxRp720, 0)}</div>
+          </div>
+        </div>
+
+        <div class="mt-3 space-y-1.5 text-[11px] bg-black/25 rounded-xl p-2.5">
+          <div class="flex justify-between"><span class="text-slate-300">Tarif Kelebihan kVArh</span><strong class="${kvarh > 0 ? 'text-sky-300' : 'text-slate-400'}">${kvarh > 0 ? fmtRp(kvarh, 2) : '—'}</strong></div>
+          <div class="flex justify-between"><span class="text-slate-300">Tarif PBJ-TL (PPJ)</span><strong class="${ppjPct === 0 ? 'text-emerald-300' : 'text-amber-200'}">${ppjPct === 0 ? '0% (Bebas PPJ)' : ppjPct + '%'}</strong></div>
+          <div class="flex justify-between"><span class="text-slate-300">Ketentuan PPN</span><strong class="text-white">${t.ppnPersen > 0 && va > 6600 ? 'PPN ' + t.ppnPersen + '% (Daya > 6.600 VA)' : 'Bebas PPN (0%)'}</strong></div>
+          <div class="pt-1 border-t border-white/10 text-[10px] text-cyan-100"><i class="fa-solid fa-circle-info mr-1 text-cyan-300"></i>${t.ketentuan}</div>
+        </div>
+      `;
+    }
+
+    // ==================== TAB 2: CEK ENERGI MINIMAL ====================
+    function initTabRm() {
+      $('rmDaya').innerHTML = buildDayaOptions(STATE.dayaList);
+      $('rmDaya').selectedIndex = 0;
+      syncRmKategori();
+      calcRmPreview();
+    }
+    function syncRmKategori() {
+      applyLockedTarifSelect($('rmKategori'), getValidTarifsForDaya($('rmDaya').value), 'rm');
+    }
+
+    function calcRmPreview() {
+      const va = Number($('rmDaya').value);
+      const t = findTarifById($('rmKategori').value);
+      const d = findDayaRecord(va);
+      if (!d || !t) { STATE.lastRmCalc = null; $('rmHeroBox').innerHTML = ''; $('rmDetailCard').innerHTML = ''; return; }
+
+      const isGanda = t.skema === 'GANDA';
+      const lwbp = t.tarifLwbp;
+      const wbp = isGanda ? (lwbp * (t.faktorK || 1.4)) : 0;
+      const kvarhRate = t.tarifKvarh || 0;
+      const hasKvarh = kvarhRate > 0;
+      const jamMin = STATE.config.JAM_NYALA_MIN || 40;
+      const jamMax = STATE.config.JAM_NYALA_MAX || 720;
+      const ppjPersen = getEffectivePpjPct(t.kategori);
+      const ppjPct = ppjPersen / 100;
+      const adminBank = STATE.config.ADMIN_BANK || 0;
+      const ppnPct = (t.ppnPersen > 0 && va > 6600) ? (t.ppnPersen / 100) : 0;
+
+      $('rmBadgeParam').textContent = `${jamMin}–${jamMax} JN • PBJ-TL ${ppjPersen}%`;
+      $('wrapRmWbp').classList.toggle('hidden', !isGanda);
+      $('wrapRmKvarh').classList.toggle('hidden', !hasKvarh);
+
+      const minKwh = d.dayaKva * jamMin;
+      const minRpEnergi = minKwh * lwbp;
+      const maxKwh720 = getMaxKwh720(va);
+
+      const kwhLwbp = Number($('rmKwhLwbp').value) || 0;
+      const kwhWbp = isGanda ? (Number($('rmKwhWbp').value) || 0) : 0;
+      const kvarhIn = hasKvarh ? (Number($('rmKvarh').value) || 0) : 0;
+      const totalKwh = kwhLwbp + kwhWbp;
+      const jamAktual = d.dayaKva > 0 ? (totalKwh / d.dayaKva) : 0;
+      const biayaAktual = (kwhLwbp * lwbp) + (kwhWbp * wbp);
+
+      const kenaMin = totalKwh < minKwh;
+      const over720 = totalKwh > maxKwh720;
+      const subtotalEnergi = kenaMin ? minRpEnergi : biayaAktual;
+
+      let statusLabel = 'BIAYA ENERGI MINIMAL';
+      let badgeClass = 'bg-amber-500/25 text-amber-300';
+      if (over720) {
+        statusLabel = `MELEBIHI ${jamMax} JN (${fmtNum(jamAktual, 1)} JN)`;
+        badgeClass = 'bg-rose-500/30 text-rose-200';
+      } else if (totalKwh > 0 && kenaMin) {
+        statusLabel = `KENA ENERGI MIN (< ${fmtNum(minKwh, 1)} kWh)`;
+      } else if (totalKwh > 0 && !kenaMin) {
+        statusLabel = `NORMAL (${fmtNum(jamAktual, 1)} JN)`;
+        badgeClass = 'bg-emerald-500/25 text-emerald-300';
+      }
+
+      const alertEl = $('rmAlert720');
+      if (over720) {
+        const selisih720 = totalKwh - maxKwh720;
+        alertEl.classList.remove('hidden');
+        alertEl.innerHTML = `
+          <div class="flex items-start gap-2">
+            <i class="fa-solid fa-triangle-exclamation text-rose-600 dark:text-rose-400 text-sm mt-0.5 shrink-0"></i>
+            <div>
+              <strong>PERINGATAN MELEBIHI JAM NYALA ${jamMax}!</strong><br/>
+              Pemakaian <b>${fmtNum(totalKwh, 1)} kWh</b> (${fmtNum(jamAktual, 1)} JN) melampaui batas maksimal daya ${fmtDayaLabel(va)} sebesar <b>${fmtNum(maxKwh720, 1)} kWh</b> (kelebihan <b>+${fmtNum(selisih720, 1)} kWh</b>). Periksa kembali stand kWh meter atau pertimbangkan tambah daya.
+            </div>
+          </div>`;
+      } else {
+        alertEl.classList.add('hidden');
+      }
+
+      let cosPhi = 1, excessKvarh = 0, dendaKvarh = 0;
+      if (hasKvarh && totalKwh > 0 && kvarhIn > 0) {
+        cosPhi = totalKwh / Math.sqrt(totalKwh * totalKwh + kvarhIn * kvarhIn);
+        excessKvarh = Math.max(0, kvarhIn - (0.62 * totalKwh));
+        dendaKvarh = excessKvarh * kvarhRate;
+      }
+
+      const ppjRp = (subtotalEnergi + dendaKvarh) * ppjPct;
+      const ppnRp = subtotalEnergi * ppnPct;
+      const grandTotal = subtotalEnergi + dendaKvarh + ppjRp + ppnRp + adminBank;
+
+      $('rmHeroBox').innerHTML = `
+        <div class="rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-600 text-white p-3 shadow">
+          <div class="text-[10px] font-bold text-cyan-100 uppercase">Energi Min (${jamMin} JN)</div>
+          <div class="text-lg font-extrabold mt-0.5">${fmtNum(minKwh, 1)} kWh</div>
+          <div class="text-[10px] text-cyan-100 mt-0.5">Batas Max ${jamMax} JN: <b>${fmtNum(maxKwh720, 1)} kWh</b></div>
+        </div>
+        <div class="rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white p-3 shadow">
+          <div class="text-[10px] font-bold text-amber-100 uppercase">Biaya Energi Minimal (Rp)</div>
+          <div class="text-lg font-extrabold mt-0.5">${fmtRp(minRpEnergi, 0)}</div>
+          <div class="text-[10px] text-amber-100 mt-0.5">${fmtNum(minKwh, 1)} kWh × ${fmtRp(lwbp, 2)}</div>
+        </div>
+      `;
+
+      STATE.lastRmCalc = {
+        golongan: t.golongan, kategori: t.kategori, dayaBaruVa: va, dayaKva: d.dayaKva,
+        minKwh, maxKwh720, minRpEnergi, totalKwh, jamAktual, over720,
+        subtotalEnergi, dendaKvarh, ppjPersen, ppjRp, ppnRp, adminBank, grandTotal, statusLabel
+      };
+
+      $('rmDetailCard').innerHTML = `
+        <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-white/15">
+          <span class="font-bold text-cyan-300">Rincian Estimasi Pembayaran</span>
+          <span class="px-2 py-0.5 rounded-full text-[9.5px] font-extrabold ${badgeClass}">${statusLabel}</span>
+        </div>
+        <div class="flex justify-between"><span class="text-slate-300">Rumus Minimal (${d.dayaKva} kVA × ${jamMin} × ${fmtRp(lwbp, 2)})</span><strong>${fmtRp(minRpEnergi, 0)}</strong></div>
+        <div class="flex justify-between"><span class="text-slate-300">Batas Maksimal ${jamMax} JN (${d.dayaKva} kVA × ${jamMax})</span><strong class="text-cyan-200">${fmtNum(maxKwh720, 1)} kWh</strong></div>
+        ${totalKwh > 0 ? `<div class="flex justify-between"><span class="text-slate-300">Pemakaian Aktual (${fmtNum(totalKwh, 1)} kWh / ${fmtNum(jamAktual, 1)} JN)</span><strong class="${over720 ? 'text-rose-300' : ''}">${fmtRp(biayaAktual, 0)}</strong></div>` : ''}
+        <div class="flex justify-between"><span class="text-white font-semibold">Biaya Energi Dikenakan</span><strong class="text-white">${fmtRp(subtotalEnergi, 0)}</strong></div>
+        ${hasKvarh && kvarhIn > 0 ? `<div class="flex justify-between"><span class="text-slate-300">Denda kVArh (cos φ ${cosPhi.toFixed(3)})</span><strong class="${dendaKvarh > 0 ? 'text-rose-400' : 'text-emerald-300'}">${fmtRp(dendaKvarh, 0)}</strong></div>` : ''}
+        <div class="flex justify-between"><span class="${ppjPersen === 0 ? 'text-emerald-300' : 'text-amber-200'}">PBJ-TL / PPJ (${ppjPersen === 0 ? '0% — Bebas PPJ' : ppjPersen + '%'})</span><strong class="${ppjPersen === 0 ? 'text-emerald-300' : 'text-amber-200'}">${fmtRp(ppjRp, 0)}</strong></div>
+        ${ppnPct > 0 ? `<div class="flex justify-between"><span class="text-slate-300">PPN 11% (R-3 > 6.600 VA)</span><strong>${fmtRp(ppnRp, 0)}</strong></div>` : ''}
+        <div class="flex justify-between"><span class="text-cyan-200">Admin Bank</span><strong class="text-cyan-200">${fmtRp(adminBank, 0)}</strong></div>
+        <div class="flex justify-between items-center pt-2 border-t border-white/20 text-sm">
+          <span class="font-extrabold text-amber-300">TOTAL ESTIMASI TAGIHAN</span>
+          <span class="font-extrabold text-amber-300 text-base">${fmtRp(grandTotal, 0)}</span>
+        </div>
+      `;
+    }
+
+    function copyRmSummary() {
+      if (!STATE.lastRmCalc) return showToast('Belum ada data', 'error');
+      const c = STATE.lastRmCalc;
+      const warn = c.over720 ? `\n⚠️ PERINGATAN: Pemakaian (${fmtNum(c.totalKwh, 1)} kWh) melebihi batas 720 JN (${fmtNum(c.maxKwh720, 1)} kWh)!` : '';
+      const txt = `*CEK ENERGI MINIMAL & ESTIMASI TAGIHAN PLN*\nTarif: ${c.kategori} (${c.golongan}) | Daya: ${fmtDayaLabel(c.dayaBaruVa)}\n• Energi Minimal (40 JN): ${fmtNum(c.minKwh, 1)} kWh (${fmtRp(c.minRpEnergi)})\n• Batas Maksimal (720 JN): ${fmtNum(c.maxKwh720, 1)} kWh\n• Status: ${c.statusLabel}${warn}\n• Biaya Energi Ditagih: ${fmtRp(c.subtotalEnergi)}\n• PBJ-TL / PPJ (${c.ppjPersen}%): ${fmtRp(c.ppjRp)}\n• Admin Bank: ${fmtRp(c.adminBank)}\n*TOTAL ESTIMASI TAGIHAN: ${fmtRp(c.grandTotal)}*\n_*hanya simulasi/perkiraan — Developed by SONY WAHYU_2026_`;
+      copyTextSafe(txt, 'Ringkasan Cek Energi Minimal disalin!');
+    }
+
+    // ==================== TAB 3: BELI TOKEN ====================
+    function initTabToken() {
+      $('tokPhasa').selectedIndex = 0;
+      $('tokNominalSelect').selectedIndex = 0;
+      syncTokenDaya();
+      toggleCustomNominal();
+      calcTokenPreview();
+    }
+    function syncTokenDaya() {
+      $('tokDaya').innerHTML = buildDayaOptions(getPrabayarDayaList($('tokPhasa').value));
+      $('tokDaya').selectedIndex = 0;
+      syncTokenKategori();
+    }
+    function syncTokenKategori() {
+      applyLockedTarifSelect($('tokKategori'), getValidTarifsForDaya($('tokDaya').value), 'token');
+    }
+    function toggleCustomNominal() {
+      $('wrapTokCustom').classList.toggle('hidden', $('tokNominalSelect').value !== 'CUSTOM');
+    }
+
+    function applyMaxTokenNominal(maxNom) {
+      $('tokNominalSelect').value = 'CUSTOM';
+      toggleCustomNominal();
+      $('tokNominalCustom').value = Math.max(5000, Math.floor(maxNom));
+      calcTokenPreview();
+      showToast('Nominal disesuaikan ke batas maksimal 720 JN!', 'info');
+    }
+
+    function calcTokenPreview() {
+      const va = Number($('tokDaya').value);
+      const t = findTarifById($('tokKategori').value);
+      const d = findDayaRecord(va);
+      if (!d || !t) { STATE.lastTokenCalc = null; $('tokenResultCard').innerHTML = ''; return; }
+
+      const nomSel = $('tokNominalSelect').value;
+      const nominal = nomSel === 'CUSTOM' ? (Number($('tokNominalCustom').value) || 0) : Number(nomSel);
+      const tarif = t.tarifPrabayar > 0 ? t.tarifPrabayar : t.tarifLwbp;
+      const ppjPersen = getEffectivePpjPct(t.kategori);
+      const ppjPct = ppjPersen / 100;
+      const ppnPct = (t.ppnPersen > 0 && va > 6600) ? (t.ppnPersen / 100) : 0;
+      const adminBank = STATE.config.ADMIN_BANK || 0;
+      const jamMax = STATE.config.JAM_NYALA_MAX || 720;
+
+      const maxKwh720 = getMaxKwh720(va);
+      const netFactor = Math.max(0.01, 1 - ppjPct - ppnPct);
+      const maxNominal720 = Math.floor((maxKwh720 * tarif) / netFactor);
+
+      $('tokBadgeParam').textContent = `Max ${fmtNum(maxKwh720, 0)} kWh • PBJ-TL ${ppjPersen}%`;
+
+      const ppjRp = nominal * ppjPct;
+      const ppnRp = nominal * ppnPct;
+      const rupiahBeliToken = Math.max(0, nominal - ppjRp - ppnRp);
+      const jumlahTokenKwh = tarif > 0 ? (rupiahBeliToken / tarif) : 0;
+      const over720 = jumlahTokenKwh > maxKwh720;
+      const totalBayar = nominal + adminBank;
+
+      const alertEl = $('tokenAlert720');
+      if (over720) {
+        alertEl.classList.remove('hidden');
+        alertEl.innerHTML = `
+          <div class="flex items-start gap-2">
+            <i class="fa-solid fa-ban text-rose-600 dark:text-rose-400 text-sm mt-0.5 shrink-0"></i>
+            <div class="flex-1">
+              <strong>MELEBIHI BATAS PEMBELIAN ${jamMax} JAM NYALA!</strong><br/>
+              Perolehan <b>${fmtNum(jumlahTokenKwh, 2)} kWh</b> melebihi kuota bulanan daya ${fmtDayaLabel(va)} yaitu <b>${fmtNum(maxKwh720, 1)} kWh</b> (maks. pembelian <b>${fmtRp(maxNominal720, 0)}</b>).
+              <div class="mt-1.5">
+                <button type="button" onclick="applyMaxTokenNominal(${maxNominal720})"
+                  class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[10px] font-extrabold shadow transition">
+                  <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Sesuaikan ke Maks. ${fmtRp(maxNominal720, 0)}
+                </button>
+              </div>
+            </div>
+          </div>`;
+      } else {
+        alertEl.classList.add('hidden');
+      }
+
+      STATE.lastTokenCalc = {
+        kategori: t.kategori, golongan: t.golongan, dayaBaruVa: va,
+        nominal, tarif, ppjPersen, ppjRp, ppnRp, rupiahBeliToken, adminBank,
+        jumlahTokenKwh, maxKwh720, maxNominal720, over720, totalBayar
+      };
+
+      const pctUsed = maxKwh720 > 0 ? Math.min(100, (jumlahTokenKwh / maxKwh720) * 100) : 0;
+
+      $('tokenResultCard').innerHTML = `
+        <div class="flex items-center justify-between border-b border-white/15 pb-2.5">
+          <div>
+            <div class="text-[10px] text-violet-200 uppercase font-bold flex items-center gap-1.5">
+              <span>Jumlah Token (kWh)</span>
+              <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold ${over720 ? 'bg-rose-500/40 text-rose-200' : 'bg-emerald-500/30 text-emerald-200'}">
+                ${over720 ? 'OVER 720 JN' : 'OK ≤ 720 JN'}
+              </span>
+            </div>
+            <div class="text-2xl sm:text-3xl font-extrabold ${over720 ? 'text-rose-300' : 'text-amber-300'} mt-0.5">${fmtNum(jumlahTokenKwh, 2)} <span class="text-base">kWh</span></div>
+          </div>
+          <div class="text-right">
+            <span class="px-2 py-0.5 rounded-lg bg-white/15 text-[10px] font-extrabold">${t.golongan}</span>
+            <div class="text-[10px] text-violet-200 mt-1">${fmtDayaLabel(va)}</div>
+            <div class="text-[10px] text-cyan-200">TDL ${fmtRp(tarif, 2)}/kWh</div>
+          </div>
+        </div>
+
+        <div class="bg-black/25 rounded-xl p-2 space-y-1">
+          <div class="flex justify-between text-[10px]">
+            <span class="text-violet-200">Batas Kuota ${jamMax} JN (${d.dayaKva} kVA × ${jamMax})</span>
+            <strong class="${over720 ? 'text-rose-300' : 'text-emerald-300'}">${fmtNum(maxKwh720, 1)} kWh (Maks ${fmtRp(maxNominal720, 0)})</strong>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
+            <div class="h-full rounded-full transition-all duration-300 ${over720 ? 'bg-rose-500' : 'bg-emerald-400'}" style="width:${pctUsed.toFixed(1)}%"></div>
+          </div>
+        </div>
+
+        <div class="space-y-1.5 text-xs">
+          <div class="flex justify-between"><span class="text-violet-100">Rupiah Pembelian Token</span><strong>${fmtRp(nominal, 0)}</strong></div>
+          <div class="flex justify-between"><span class="${ppjPersen === 0 ? 'text-emerald-300' : 'text-amber-200'}">PBJ-TL / PPJ (${ppjPersen === 0 ? '0% — Bebas PPJ' : ppjPersen + '%'})</span><strong class="${ppjPersen === 0 ? 'text-emerald-300' : 'text-amber-200'}">- ${fmtRp(ppjRp, 0)}</strong></div>
+          ${ppnPct > 0 ? `<div class="flex justify-between"><span class="text-rose-200">PPN 11% (R-3 > 6.600 VA)</span><strong class="text-rose-200">- ${fmtRp(ppnRp, 0)}</strong></div>` : ''}
+          <div class="flex justify-between"><span class="text-emerald-200">Rupiah Beli Token (÷ TDL)</span><strong class="text-emerald-300">${fmtRp(rupiahBeliToken, 0)}</strong></div>
+          <div class="flex justify-between"><span class="text-cyan-200">Biaya Admin Bank</span><strong class="text-cyan-200">+ ${fmtRp(adminBank, 0)}</strong></div>
+          <div class="flex justify-between items-center pt-2 border-t border-white/20 text-sm">
+            <span class="font-extrabold text-white">TOTAL BAYAR LOKET/BANK</span>
+            <span class="font-extrabold text-amber-300 text-base">${fmtRp(totalBayar, 0)}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function copyTokenSummary() {
+      if (!STATE.lastTokenCalc) return showToast('Belum ada simulasi token', 'error');
+      const c = STATE.lastTokenCalc;
+      const warn = c.over720 ? `\n⚠️ MELEBIHI BATAS 720 JN (Maks ${fmtNum(c.maxKwh720, 1)} kWh / ${fmtRp(c.maxNominal720, 0)})` : `\n• Batas Kuota 720 JN: ${fmtNum(c.maxKwh720, 1)} kWh (Aman)`;
+      const txt = `*SIMULASI PEMBELIAN TOKEN PLN*\nTarif: ${c.kategori} (${c.golongan}) | Daya: ${fmtDayaLabel(c.dayaBaruVa)}\n• Rupiah Pembelian: ${fmtRp(c.nominal)}\n• PBJ-TL / PPJ (${c.ppjPersen}%): -${fmtRp(c.ppjRp)}\n• Rupiah Beli Token: ${fmtRp(c.rupiahBeliToken)}\n• *Jumlah Token: ${fmtNum(c.jumlahTokenKwh, 2)} kWh* (TDL ${fmtRp(c.tarif, 2)})${warn}\n• Admin Bank: ${fmtRp(c.adminBank)}\n*TOTAL BAYAR: ${fmtRp(c.totalBayar)}*\n_*hanya simulasi/perkiraan — Developed by SONY WAHYU_2026_`;
+      copyTextSafe(txt, 'Ringkasan Token disalin!');
+    }
+
+    // ==================== TAB 4: SIMULASI BP & UJL ====================
+    function initTabSimulasi() {
+      $('bpLayanan').value = 'Prabayar';
+      $('bpJenis').value = 'Pasang Baru';
+      $('bpTokenSelect').selectedIndex = 0;
+      syncBpPhasaOptions();
+      calcBpUjlPreview();
+    }
+
+    function syncBpPhasaOptions() {
+      const layanan = $('bpLayanan').value;
+      const isTD = $('bpJenis').value === 'Tambah Daya';
+
+      $('lblBpPhasa').textContent = isTD ? '3. Tegangan / Phasa Daya Lama' : '3. Phasa / Tegangan';
+      $('lblBpDayaBaru').textContent = isTD ? '5. Daya Baru (Harus > Daya Lama)' : '4. Daya Baru (Target)';
+      $('lblBpKategori').textContent = isTD ? '6. Tarif / Golongan' : '5. Tarif / Golongan';
+
+      if (layanan === 'Prabayar') {
+        $('bpPhasa').innerHTML = `
+          <option value="1F" selected>1 Phasa (450 VA – 11 kVA)</option>
+          <option value="3F">3 Phasa (6.600 VA – 33 kVA)</option>
+        `;
+      } else {
+        $('bpPhasa').innerHTML = `
+          <option value="1F_ALL" selected>1 Phasa TR (450 VA – 11 kVA)</option>
+          <option value="3F_TR">3 Phasa TR (6.600 VA – 197 kVA)</option>
+          <option value="3F_TM">3 Phasa TM 20 kV (240 kVA – 2 MVA)</option>
+        `;
+      }
+
+      $('wrapBpToken').classList.toggle('hidden', layanan !== 'Prabayar');
+      syncBpDayaLists();
+    }
+
+    function getBpRangeByPhasa() {
+      const layanan = $('bpLayanan').value;
+      const phasa = $('bpPhasa').value;
+      if (layanan === 'Prabayar') return getPrabayarDayaList(phasa);
+      if (phasa === '1F_ALL') return STATE.dayaList.filter(d => is1Phasa(d));
+      if (phasa === '3F_TR') return STATE.dayaList.filter(d => is3PhasaTR(d));
+      return STATE.dayaList.filter(d => d.tegangan === 'TM');
+    }
+
+    function syncBpDayaLists() {
+      const layanan = $('bpLayanan').value;
+      const isTD = $('bpJenis').value === 'Tambah Daya';
+      const rangeList = getBpRangeByPhasa();
+
+      $('wrapDayaLama').classList.toggle('hidden', !isTD);
+      $('hintBpDayaBaru').classList.toggle('hidden', !isTD);
+
+      if (!isTD) {
+        $('bpDayaBaru').innerHTML = buildDayaOptions(rangeList);
+        $('bpDayaBaru').selectedIndex = 0;
+        syncBpKategori();
+        return;
+      }
+
+      const maxAvailVa = layanan === 'Prabayar'
+        ? Math.max(...getAllPrabayarDayaList().map(d => d.dayaVa))
+        : Math.max(...STATE.dayaList.map(d => d.dayaVa));
+
+      const lamaOptions = rangeList.filter(d => d.dayaVa < maxAvailVa);
+      $('bpDayaLama').innerHTML = buildDayaOptions(lamaOptions);
+      $('bpDayaLama').selectedIndex = 0;
+      onBpDayaLamaChange();
+    }
+
+    function onBpDayaLamaChange() {
+      const layanan = $('bpLayanan').value;
+      const dayaLamaVa = Number($('bpDayaLama').value);
+      const dLama = findDayaRecord(dayaLamaVa);
+      const prevBaruVa = Number($('bpDayaBaru').value) || 0;
+
+      const poolAll = layanan === 'Prabayar' ? getAllPrabayarDayaList() : STATE.dayaList;
+      const baruOptions = poolAll.filter(d => {
+        if (d.dayaVa <= dayaLamaVa) return false;
+        if (dLama && !is1Phasa(dLama) && is1Phasa(d)) return false;
+        if (dLama && dLama.tegangan === 'TM' && d.tegangan !== 'TM') return false;
+        return true;
+      });
+
+      $('bpDayaBaru').innerHTML = buildDayaOptions(baruOptions);
+      const keepPrev = baruOptions.some(d => d.dayaVa === prevBaruVa);
+      $('bpDayaBaru').value = keepPrev ? String(prevBaruVa) : (baruOptions.length ? String(baruOptions[0].dayaVa) : '');
+
+      $('hintBpDayaBaru').innerHTML = layanan === 'Prabayar'
+        ? '<i class="fa-solid fa-shuffle mr-1"></i>Bisa lintas 1Φ → 3Φ (s.d. 33 kVA). Pilih <b>Pascabayar</b> untuk >33 kVA / TM 20 kV.'
+        : '<i class="fa-solid fa-shuffle mr-1"></i>Bisa tambah daya lintas 1Φ → 3Φ TR → TM 20 kV (semua daya di atas Daya Lama).';
+
+      syncBpKategori();
+    }
+
+    function syncBpKategori() {
+      applyLockedTarifSelect($('bpKategori'), getValidTarifsForDaya($('bpDayaBaru').value), 'simulasi');
+    }
+
+    function calcBpUjlPreview() {
+      const layanan = $('bpLayanan').value;
+      const jenis = $('bpJenis').value;
+      const dayaLama = jenis === 'Pasang Baru' ? 0 : Number($('bpDayaLama').value);
+      const dayaBaru = Number($('bpDayaBaru').value);
+      const tBaru = findTarifById($('bpKategori').value);
+      const dLama = dayaLama > 0 ? findDayaRecord(dayaLama) : null;
+      const dBaru = findDayaRecord(dayaBaru);
+      const tokenPerdana = layanan === 'Prabayar' ? (Number($('bpTokenSelect').value) || 0) : 0;
+      if (!dBaru || !tBaru) { STATE.lastBpCalc = null; $('bpPreviewBox').innerHTML = ''; return; }
+
+      const selisihVa = jenis === 'Pasang Baru' ? dayaBaru : Math.max(0, dayaBaru - dayaLama);
+      let bp = 0;
+      if (dBaru.tegangan === 'TM') {
+        bp = selisihVa * 631;
+      } else if (jenis === 'Pasang Baru') {
+        bp = dBaru.tipeBpPb === 'FLAT' ? dBaru.bpPbNilai : (dayaBaru * dBaru.bpPbNilai);
+      } else {
+        bp = dayaBaru <= 2200 ? (selisihVa * 937) : (selisihVa * 969);
+      }
+
+      // Hitung nominal UJL yang dibayarkan (tarif per VA disembunyikan, jumlah rupiah UJL tetap tampil)
+      let ujl = 0;
+      if (layanan === 'Pascabayar') {
+        let tLama = null;
+        if (dayaLama > 0) {
+          tLama = STATE.tdlList.find(x => x.kategori === tBaru.kategori && dayaLama >= x.dayaMin && dayaLama <= x.dayaMax);
+          if (!tLama && tBaru.kategori === 'RUMAH TANGGA NON-SUBSIDI' && dayaLama === 450) {
+            tLama = STATE.tdlList.find(x => x.kategori === 'RUMAH TANGGA SUBSIDI' && dayaLama >= x.dayaMin && dayaLama <= x.dayaMax);
+          }
+          if (!tLama) tLama = tBaru;
+        }
+        const ujlBaruTotal = dayaBaru * (tBaru.ujlPerVa || 0);
+        const ujlLamaTotal = dayaLama * (tLama ? (tLama.ujlPerVa || 0) : 0);
+        ujl = jenis === 'Pasang Baru' ? ujlBaruTotal : Math.max(0, ujlBaruTotal - ujlLamaTotal);
+      }
+
+      let migrasiBadge = '';
+      if (jenis === 'Tambah Daya' && dLama) {
+        if (dLama.tegangan === 'TR' && dBaru.tegangan === 'TM') {
+          migrasiBadge = '<span class="ml-1 px-1.5 py-0.5 rounded bg-amber-500/30 text-amber-200 text-[9px] font-extrabold">MIGRASI TR → TM</span>';
+        } else if (is1Phasa(dLama) && !is1Phasa(dBaru)) {
+          migrasiBadge = '<span class="ml-1 px-1.5 py-0.5 rounded bg-cyan-500/30 text-cyan-200 text-[9px] font-extrabold">MIGRASI 1Φ → 3Φ</span>';
+        }
+      }
+
+      const total = bp + ujl + tokenPerdana;
+      STATE.lastBpCalc = {
+        jenis: jenis.toUpperCase() + ' (BP & UJL)',
+        kategori: tBaru.kategori,
+        golongan: tBaru.golongan,
+        dayaLamaVa: dayaLama,
+        dayaBaruVa: dayaBaru,
+        layanan, bp, ujl, tokenPerdana, total, selisihVa
+      };
+
+      $('bpPreviewBox').innerHTML = `
+        <div class="flex items-center justify-between border-b border-white/15 pb-2">
+          <div>
+            <div class="text-[10px] text-emerald-200 uppercase font-bold flex items-center flex-wrap">
+              <span>${jenis} • ${layanan} • ${tBaru.golongan}</span>${migrasiBadge}
+            </div>
+            <div class="text-xs font-extrabold text-white mt-0.5">${jenis === 'Tambah Daya' ? fmtDayaLabel(dayaLama) + ' → ' : ''}${fmtDayaLabel(dayaBaru)} (Δ ${fmtNum(selisihVa)} VA)</div>
+            <div class="text-[10px] text-teal-200">${tBaru.kategori} • ${dBaru.fasa} • ${dBaru.pembatas}</div>
+          </div>
+          <span class="px-2 py-0.5 rounded-lg bg-white/15 text-[10px] font-bold">${dBaru.tegangan}</span>
+        </div>
+        <div class="space-y-1.5 text-xs">
+          <div class="flex justify-between"><span class="text-emerald-100">Biaya Penyambungan (BP)</span><strong>${fmtRp(bp, 0)}</strong></div>
+          <div class="flex justify-between"><span class="text-emerald-100">UJL</span><strong>${fmtRp(ujl, 0)}</strong></div>
+          ${layanan === 'Prabayar' ? `<div class="flex justify-between"><span class="text-emerald-100">Token Perdana</span><strong>${fmtRp(tokenPerdana, 0)}</strong></div>` : ''}
+          <div class="flex justify-between items-center pt-2 border-t border-white/20 text-sm">
+            <span class="font-extrabold text-amber-300">ESTIMASI TOTAL PLN</span>
+            <span class="font-extrabold text-amber-300 text-base">${fmtRp(total, 0)}</span>
+          </div>
+        </div>
+        <p class="text-[10px] text-emerald-200/90">*Belum termasuk biaya SLO, NIDI, materai, dan admin bank/loket.${dLama && dLama.tegangan === 'TR' && dBaru.tegangan === 'TM' ? ' Migrasi TR→TM menyesuaikan ketentuan gardu/kubikel unit PLN.' : ''}</p>
+      `;
+    }
+
+    function copyBpSummary() {
+      if (!STATE.lastBpCalc) return showToast('Belum ada hasil simulasi', 'error');
+      const c = STATE.lastBpCalc;
+      const txt = `*SIMULASI ${c.jenis} PLN*\nTarif: ${c.kategori} (${c.golongan}) | ${c.layanan}\nDaya: ${c.dayaLamaVa ? fmtDayaLabel(c.dayaLamaVa) + ' → ' : ''}${fmtDayaLabel(c.dayaBaruVa)} (Δ ${fmtNum(c.selisihVa)} VA)\n• BP: ${fmtRp(c.bp, 0)}\n• UJL: ${fmtRp(c.ujl, 0)}\n${c.layanan === 'Prabayar' ? '• Token Perdana: ' + fmtRp(c.tokenPerdana, 0) + '\n' : ''}*ESTIMASI TOTAL PLN: ${fmtRp(c.total, 0)}*\n_*hanya simulasi/perkiraan — Developed by SONY WAHYU_2026_`;
+      copyTextSafe(txt, 'Ringkasan Simulasi BP & UJL disalin!');
+    }
+
+    // ==================== UI HELPERS ====================
+    function setBtnLoading(btn, isLoading, htmlText) {
+      btn.disabled = isLoading;
+      btn.classList.toggle('opacity-75', isLoading);
+      btn.classList.toggle('cursor-not-allowed', isLoading);
+      btn.innerHTML = isLoading ? `<i class="fa-solid fa-circle-notch fa-spin"></i> ${htmlText}` : htmlText;
+    }
+
+    let toastTimer = null;
+    function showToast(msg, type = 'success') {
+      const colors = { success: 'bg-emerald-600', error: 'bg-rose-600', info: 'bg-blue-700' };
+      const icons = { success: 'fa-solid fa-circle-check', error: 'fa-solid fa-circle-exclamation', info: 'fa-solid fa-circle-info' };
+      $('toastBox').className = `toast-anim rounded-xl px-3.5 py-2.5 shadow-2xl text-white text-xs font-bold flex items-center gap-2.5 ${colors[type] || colors.success}`;
+      $('toastIcon').className = `${icons[type] || icons.success} text-base shrink-0`;
+      $('toastMsg').textContent = msg;
+      $('toastWrap').classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => $('toastWrap').classList.add('hidden'), 3200);
+    }
+  </script>
+</body>
+</html>
