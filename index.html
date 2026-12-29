@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0F172A" />
+  <meta name="theme-color" content="#020617" />
   <title>Kalkulator Tarif Listrik & Token</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -19,7 +19,17 @@
 
   <style>
     * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
-    html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color-scheme: dark;
+      background-color: #020617;
+      color: #f1f5f9;
+    }
+    select option { background-color: #0f172a; color: #f8fafc; }
     .app-shell { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
     .fit-main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; scrollbar-width: none; -ms-overflow-style: none; }
     .fit-main::-webkit-scrollbar { display: none; }
@@ -33,14 +43,14 @@
   </style>
 </head>
 
-<body class="bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
-  <div class="app-shell max-w-3xl mx-auto w-full bg-slate-50 dark:bg-slate-950 shadow-2xl relative">
+<body class="bg-slate-950 text-slate-100">
+  <div class="app-shell max-w-3xl mx-auto w-full bg-slate-950 shadow-2xl relative">
 
-    <!-- ==================== HEADER BAR ==================== -->
-    <header class="shrink-0 bg-gradient-to-r from-slate-900 via-blue-900 to-cyan-700 text-white px-3.5 pt-2.5 pb-2 shadow-md z-20">
+    <!-- ==================== HEADER BAR (DARK MODE PERMANEN) ==================== -->
+    <header class="shrink-0 bg-gradient-to-r from-slate-950 via-blue-950 to-cyan-900 text-white px-3.5 pt-2.5 pb-2 shadow-md border-b border-slate-800/80 z-20">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
-          <!-- LOGO HEADER SVG dengan list putih tebal -->
+          <!-- LOGO HEADER SVG -->
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="46" height="46" fill="none" class="shrink-0 shadow-md rounded-[10px]">
             <rect x="3" y="3" width="114" height="114" rx="20" fill="#182235" stroke="#FFFFFF" stroke-width="5.5"/>
             <path d="M24 56 L60 26 L78 41 V32 H87 V48.5 L96 56" stroke="#38BDF8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -81,15 +91,11 @@
             class="glass-pill w-9 h-9 rounded-xl flex items-center justify-center text-sm hover:bg-white/25 active:scale-95 transition">
             <i id="refreshIcon" class="fa-solid fa-rotate"></i>
           </button>
-          <button type="button" onclick="toggleTheme()" title="Ganti Tema Terang / Gelap"
-            class="glass-pill w-9 h-9 rounded-xl flex items-center justify-center text-sm hover:bg-white/25 active:scale-95 transition">
-            <i id="themeIcon" class="fa-solid fa-moon"></i>
-          </button>
         </div>
       </div>
 
       <!-- Keterangan Independen Ringkas -->
-      <p class="mt-1.5 text-[9.5px] italic text-amber-100/95 leading-tight bg-black/20 rounded-md px-2 py-1 truncate">
+      <p class="mt-1.5 text-[9.5px] italic text-amber-100/95 leading-tight bg-black/30 rounded-md px-2 py-1 truncate">
         *aplikasi simulasi independen (bukan aplikasi resmi instansi listrik), nominal bersifat perkiraan
       </p>
 
@@ -111,7 +117,7 @@
 
       <!-- Desktop Top Navigation (3 TAB AKTIF, SIMULASI TERSEMBUNYI) -->
       <div class="hidden sm:grid grid-cols-3 gap-2 mt-2">
-        <button type="button" onclick="switchTab('tdl')" id="deskTab-tdl" class="desk-tab py-1.5 rounded-lg text-xs font-bold transition bg-white text-blue-900 shadow">
+        <button type="button" onclick="switchTab('tdl')" id="deskTab-tdl" class="desk-tab py-1.5 rounded-lg text-xs font-bold transition bg-cyan-400 text-slate-950 shadow">
           <i class="fa-solid fa-bolt mr-1"></i> INFO TDL
         </button>
         <button type="button" onclick="switchTab('rm')" id="deskTab-rm" class="desk-tab py-1.5 rounded-lg text-xs font-bold transition glass-pill text-white hover:bg-white/20">
@@ -126,7 +132,7 @@
       </div>
     </header>
 
-    <!-- ==================== SPLASH LOADING AWAL (FOTO SKETSA) ==================== -->
+    <!-- ==================== SPLASH LOADING AWAL ==================== -->
     <div id="splashLoader" class="absolute inset-0 bg-gradient-to-b from-slate-950 via-blue-950/95 to-slate-900 backdrop-blur-md z-50 flex flex-col items-center justify-center text-white px-6 text-center">
       <div class="splash-pulse p-1.5 rounded-2xl bg-white/15 border border-cyan-300/40 shadow-2xl mb-3">
         <img
@@ -143,89 +149,89 @@
     </div>
 
     <!-- ==================== MAIN FIT-SCREEN CONTENT (PROPORSIONAL HP) ==================== -->
-    <main class="fit-main px-3 py-2.5">
+    <main class="fit-main px-3 py-2.5 bg-slate-950">
 
       <!-- TAB 1: INFO TDL -->
       <section id="tab-tdl" class="tab-panel tab-fade flex-1 flex flex-col min-h-0">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-3 shadow-sm border border-slate-200/80 dark:border-slate-800 flex-1 flex flex-col gap-2.5 min-h-0">
+        <div class="bg-slate-900 rounded-2xl p-3 shadow-sm border border-slate-800 flex-1 flex flex-col gap-2.5 min-h-0">
           <div class="flex items-center justify-between shrink-0">
-            <h2 class="text-sm font-extrabold text-slate-800 dark:text-white flex items-center gap-2">
-              <span class="w-6 h-6 rounded-lg bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 flex items-center justify-center text-xs">
+            <h2 class="text-sm font-extrabold text-white flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-blue-900/60 text-blue-300 flex items-center justify-center text-xs">
                 <i class="fa-solid fa-bolt"></i>
               </span>
               Informasi Tarif Dasar Listrik
             </h2>
-            <span class="text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">TA TW IV 2026</span>
+            <span class="text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-amber-900/40 text-amber-300 border border-amber-700/40">TA TW IV 2026</span>
           </div>
 
           <div class="grid grid-cols-2 gap-2 shrink-0">
             <div>
-              <label for="tdlDaya" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">1. Daya (TR & TM)</label>
+              <label for="tdlDaya" class="block text-[11px] font-bold text-slate-400 mb-1">1. Daya (TR & TM)</label>
               <select id="tdlDaya" onchange="syncTdlKategori(); renderInfoTdlResult();"
-                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-cyan-500"></select>
+                class="w-full rounded-xl border border-slate-700 bg-slate-800 text-slate-100 px-2.5 py-2.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-cyan-500"></select>
             </div>
             <div>
-              <label for="tdlKategori" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1 flex items-center justify-between">
+              <label for="tdlKategori" class="block text-[11px] font-bold text-slate-400 mb-1 flex items-center justify-between">
                 <span>2. Tarif / Golongan</span>
-                <i class="fa-solid fa-lock text-[9px] text-cyan-600 dark:text-cyan-400"></i>
+                <i class="fa-solid fa-lock text-[9px] text-cyan-400"></i>
               </label>
               <select id="tdlKategori" onchange="onTarifUserChange('tdl', this.value); renderInfoTdlResult();"
-                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-cyan-500"></select>
+                class="w-full rounded-xl border border-slate-700 bg-slate-800 text-slate-100 px-2.5 py-2.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-cyan-500"></select>
             </div>
           </div>
 
-          <div id="tdlResultCard" class="rounded-2xl bg-gradient-to-br from-slate-900 via-blue-950 to-cyan-900 text-white p-3.5 shadow-md flex-1 flex flex-col justify-between"></div>
+          <div id="tdlResultCard" class="rounded-2xl bg-gradient-to-br from-slate-950 via-blue-950 to-cyan-950 border border-cyan-900/50 text-white p-3.5 shadow-md flex-1 flex flex-col justify-between"></div>
         </div>
       </section>
 
       <!-- TAB 2: CEK ENERGI MINIMAL & ESTIMASI PEMBAYARAN -->
       <section id="tab-rm" class="tab-panel tab-fade hidden flex-1 flex flex-col min-h-0">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-3 shadow-sm border border-slate-200/80 dark:border-slate-800 flex-1 flex flex-col gap-2 min-h-0">
+        <div class="bg-slate-900 rounded-2xl p-3 shadow-sm border border-slate-800 flex-1 flex flex-col gap-2 min-h-0">
           <div class="flex items-center justify-between shrink-0">
-            <h2 class="text-sm font-extrabold flex items-center gap-2">
-              <span class="w-6 h-6 rounded-lg bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 flex items-center justify-center text-xs">
+            <h2 class="text-sm font-extrabold text-white flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-amber-900/50 text-amber-300 flex items-center justify-center text-xs">
                 <i class="fa-solid fa-gauge-high"></i>
               </span>
               Energi Minimal & Tagihan
             </h2>
-            <span id="rmBadgeParam" class="text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300">40–720 JN</span>
+            <span id="rmBadgeParam" class="text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-blue-900/50 text-blue-300 border border-blue-700/40">40–720 JN</span>
           </div>
 
           <div class="grid grid-cols-2 gap-2 shrink-0">
             <div>
-              <label for="rmDaya" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">1. Daya Tersambung</label>
+              <label for="rmDaya" class="block text-[11px] font-bold text-slate-400 mb-0.5">1. Daya Tersambung</label>
               <select id="rmDaya" onchange="syncRmKategori(); calcRmPreview();"
-                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-amber-500"></select>
+                class="w-full rounded-xl border border-slate-700 bg-slate-800 text-slate-100 px-2.5 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-amber-500"></select>
             </div>
             <div>
-              <label for="rmKategori" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 flex items-center justify-between">
+              <label for="rmKategori" class="block text-[11px] font-bold text-slate-400 mb-0.5 flex items-center justify-between">
                 <span>2. Tarif / Golongan</span>
-                <i class="fa-solid fa-lock text-[9px] text-amber-600 dark:text-amber-400"></i>
+                <i class="fa-solid fa-lock text-[9px] text-amber-400"></i>
               </label>
               <select id="rmKategori" onchange="onTarifUserChange('rm', this.value); calcRmPreview();"
-                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-amber-500"></select>
+                class="w-full rounded-xl border border-slate-700 bg-slate-800 text-slate-100 px-2.5 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-amber-500"></select>
             </div>
           </div>
 
           <div id="rmHeroBox" class="grid grid-cols-2 gap-2 shrink-0"></div>
-          <div id="rmAlert720" class="hidden shrink-0 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-300 dark:border-rose-700 px-2.5 py-1.5 text-[11px] text-rose-800 dark:text-rose-200 font-semibold leading-snug"></div>
-          <div id="rmDetailCard" class="rounded-2xl bg-slate-900 text-white p-3 shadow-md space-y-1.5 text-xs flex-1 flex flex-col justify-center"></div>
+          <div id="rmAlert720" class="hidden shrink-0 rounded-xl bg-rose-950/60 border border-rose-700 px-2.5 py-1.5 text-[11px] text-rose-200 font-semibold leading-snug"></div>
+          <div id="rmDetailCard" class="rounded-2xl bg-slate-950 border border-slate-800 text-white p-3 shadow-md space-y-1.5 text-xs flex-1 flex flex-col justify-center"></div>
 
           <div class="grid grid-cols-3 gap-2 shrink-0">
             <div>
-              <label for="rmKwhLwbp" class="block text-[10.5px] font-bold text-slate-500">kWh LWBP/Total</label>
+              <label for="rmKwhLwbp" class="block text-[10.5px] font-bold text-slate-400">kWh LWBP/Total</label>
               <input id="rmKwhLwbp" type="number" min="0" step="1" value="0" oninput="calcRmPreview()"
-                class="w-full mt-0.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-extrabold" />
+                class="w-full mt-0.5 rounded-xl border border-slate-700 bg-slate-800 text-slate-100 px-2.5 py-2 text-xs font-extrabold focus:outline-none focus:ring-2 focus:ring-amber-500" />
             </div>
             <div id="wrapRmWbp">
-              <label for="rmKwhWbp" class="block text-[10.5px] font-bold text-orange-600 dark:text-orange-400">kWh WBP</label>
+              <label for="rmKwhWbp" class="block text-[10.5px] font-bold text-orange-400">kWh WBP</label>
               <input id="rmKwhWbp" type="number" min="0" step="1" value="0" oninput="calcRmPreview()"
-                class="w-full mt-0.5 rounded-xl border border-orange-300 dark:border-orange-700 bg-orange-50/50 dark:bg-slate-800 px-2.5 py-2 text-xs font-extrabold" />
+                class="w-full mt-0.5 rounded-xl border border-orange-700 bg-slate-800 text-slate-100 px-2.5 py-2 text-xs font-extrabold focus:outline-none focus:ring-2 focus:ring-orange-500" />
             </div>
             <div id="wrapRmKvarh">
-              <label for="rmKvarh" class="block text-[10.5px] font-bold text-slate-500">kVArh Meter</label>
+              <label for="rmKvarh" class="block text-[10.5px] font-bold text-slate-400">kVArh Meter</label>
               <input id="rmKvarh" type="number" min="0" step="1" value="0" oninput="calcRmPreview()"
-                class="w-full mt-0.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-extrabold" />
+                class="w-full mt-0.5 rounded-xl border border-slate-700 bg-slate-800 text-slate-100 px-2.5 py-2 text-xs font-extrabold focus:outline-none focus:ring-2 focus:ring-amber-500" />
             </div>
           </div>
 
@@ -238,43 +244,43 @@
 
       <!-- TAB 3: BELI TOKEN -->
       <section id="tab-token" class="tab-panel tab-fade hidden flex-1 flex flex-col min-h-0">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-3 shadow-sm border border-slate-200/80 dark:border-slate-800 flex-1 flex flex-col gap-2 min-h-0">
+        <div class="bg-slate-900 rounded-2xl p-3 shadow-sm border border-slate-800 flex-1 flex flex-col gap-2 min-h-0">
           <div class="flex items-center justify-between shrink-0">
-            <h2 class="text-sm font-extrabold flex items-center gap-2">
-              <span class="w-6 h-6 rounded-lg bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300 flex items-center justify-center text-xs">
+            <h2 class="text-sm font-extrabold text-white flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-violet-900/50 text-violet-300 flex items-center justify-center text-xs">
                 <i class="fa-solid fa-coins"></i>
               </span>
               Simulasi Pembelian Token
             </h2>
-            <span id="tokBadgeParam" class="text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-800 dark:bg-violet-900/40 dark:text-violet-300">Max 720 JN</span>
+            <span id="tokBadgeParam" class="text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-violet-900/50 text-violet-300 border border-violet-700/40">Max 720 JN</span>
           </div>
 
           <div class="grid grid-cols-2 gap-2 shrink-0">
             <div>
-              <label for="tokPhasa" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">1. Phasa Prabayar</label>
+              <label for="tokPhasa" class="block text-[11px] font-bold text-slate-400 mb-0.5">1. Phasa Prabayar</label>
               <select id="tokPhasa" onchange="syncTokenDaya(); calcTokenPreview();"
-                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-violet-500">
+                class="w-full rounded-xl border border-slate-700 bg-slate-800 text-slate-100 px-2.5 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-violet-500">
                 <option value="1F" selected>1 Phasa (450VA–11kVA)</option>
                 <option value="3F">3 Phasa (6.6kVA–33kVA)</option>
               </select>
             </div>
             <div>
-              <label for="tokDaya" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">2. Daya Listrik</label>
+              <label for="tokDaya" class="block text-[11px] font-bold text-slate-400 mb-0.5">2. Daya Listrik</label>
               <select id="tokDaya" onchange="syncTokenKategori(); calcTokenPreview();"
-                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-violet-500"></select>
+                class="w-full rounded-xl border border-slate-700 bg-slate-800 text-slate-100 px-2.5 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-violet-500"></select>
             </div>
             <div>
-              <label for="tokKategori" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 flex items-center justify-between">
+              <label for="tokKategori" class="block text-[11px] font-bold text-slate-400 mb-0.5 flex items-center justify-between">
                 <span>3. Tarif / Golongan</span>
-                <i class="fa-solid fa-lock text-[9px] text-violet-600 dark:text-violet-400"></i>
+                <i class="fa-solid fa-lock text-[9px] text-violet-400"></i>
               </label>
               <select id="tokKategori" onchange="onTarifUserChange('token', this.value); calcTokenPreview();"
-                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-violet-500"></select>
+                class="w-full rounded-xl border border-slate-700 bg-slate-800 text-slate-100 px-2.5 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-violet-500"></select>
             </div>
             <div>
-              <label for="tokNominalSelect" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">4. Nominal (Rupiah)</label>
+              <label for="tokNominalSelect" class="block text-[11px] font-bold text-slate-400 mb-0.5">4. Nominal (Rupiah)</label>
               <select id="tokNominalSelect" onchange="toggleCustomNominal(); calcTokenPreview();"
-                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-violet-500">
+                class="w-full rounded-xl border border-slate-700 bg-slate-800 text-slate-100 px-2.5 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-violet-500">
                 <option value="20000" selected>Rp 20.000</option>
                 <option value="50000">Rp 50.000</option>
                 <option value="100000">Rp 100.000</option>
@@ -290,11 +296,11 @@
 
           <div id="wrapTokCustom" class="hidden shrink-0">
             <input id="tokNominalCustom" type="number" min="5000" step="1000" value="20000" placeholder="Ketik nominal rupiah..." oninput="calcTokenPreview()"
-              class="w-full rounded-xl border border-violet-300 dark:border-violet-700 bg-violet-50/50 dark:bg-slate-800 px-3 py-2 text-xs font-extrabold" />
+              class="w-full rounded-xl border border-violet-700 bg-slate-800 text-slate-100 px-3 py-2 text-xs font-extrabold focus:outline-none focus:ring-2 focus:ring-violet-500" />
           </div>
 
-          <div id="tokenAlert720" class="hidden shrink-0 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-300 dark:border-rose-700 px-2.5 py-2 text-[11px] text-rose-800 dark:text-rose-200 font-semibold leading-snug"></div>
-          <div id="tokenResultCard" class="rounded-2xl bg-gradient-to-br from-indigo-950 via-violet-900 to-slate-900 text-white p-3.5 shadow-md flex-1 flex flex-col justify-between"></div>
+          <div id="tokenAlert720" class="hidden shrink-0 rounded-xl bg-rose-950/60 border border-rose-700 px-2.5 py-2 text-[11px] text-rose-200 font-semibold leading-snug"></div>
+          <div id="tokenResultCard" class="rounded-2xl bg-gradient-to-br from-indigo-950 via-violet-950 to-slate-950 border border-violet-900/50 text-white p-3.5 shadow-md flex-1 flex flex-col justify-between"></div>
 
           <button type="button" onclick="copyTokenSummary()"
             class="shrink-0 w-full py-3 px-4 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white text-xs font-extrabold shadow-md active:scale-[0.99] transition flex items-center justify-center gap-2">
@@ -303,12 +309,12 @@
         </div>
       </section>
 
-      <!-- TAB 4: SIMULASI BP & UJL (TERSEMBUNYI, SIAP DIAKTIFKAN KEMBALI KAPAN SAJA) -->
+      <!-- TAB 4: SIMULASI BP & UJL (TERSEMBUNYI, TANPA TULISAN PERMEN) -->
       <section id="tab-simulasi" class="tab-panel tab-fade hidden flex-1 flex flex-col min-h-0">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-3 shadow-sm border border-slate-200/80 dark:border-slate-800 flex-1 flex flex-col gap-2 min-h-0">
+        <div class="bg-slate-900 rounded-2xl p-3 shadow-sm border border-slate-800 flex-1 flex flex-col gap-2 min-h-0">
           <div class="flex items-center justify-between shrink-0">
-            <h2 class="text-sm font-extrabold flex items-center gap-2">
-              <span class="w-6 h-6 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 flex items-center justify-center text-xs">
+            <h2 class="text-sm font-extrabold text-white flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-emerald-900/50 text-emerald-300 flex items-center justify-center text-xs">
                 <i class="fa-solid fa-plug-circle-plus"></i>
               </span>
               Simulasi Biaya BP & UJL
@@ -317,49 +323,49 @@
 
           <div class="grid grid-cols-2 gap-2 shrink-0">
             <div>
-              <label for="bpLayanan" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">1. Layanan</label>
+              <label for="bpLayanan" class="block text-[11px] font-bold text-slate-400 mb-0.5">1. Layanan</label>
               <select id="bpLayanan" onchange="syncBpPhasaOptions(); calcBpUjlPreview();"
-                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-bold">
+                class="w-full rounded-xl border border-slate-700 bg-slate-800 text-slate-100 px-2.5 py-2 text-xs font-bold">
                 <option value="Prabayar" selected>Prabayar / Token</option>
                 <option value="Pascabayar">Pascabayar</option>
               </select>
             </div>
             <div>
-              <label for="bpJenis" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">2. Permohonan</label>
+              <label for="bpJenis" class="block text-[11px] font-bold text-slate-400 mb-0.5">2. Permohonan</label>
               <select id="bpJenis" onchange="syncBpPhasaOptions(); calcBpUjlPreview();"
-                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-bold">
+                class="w-full rounded-xl border border-slate-700 bg-slate-800 text-slate-100 px-2.5 py-2 text-xs font-bold">
                 <option value="Pasang Baru" selected>Pasang Baru (PB)</option>
                 <option value="Tambah Daya">Tambah Daya (TD)</option>
               </select>
             </div>
             <div>
-              <label id="lblBpPhasa" for="bpPhasa" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">3. Phasa / Tegangan</label>
+              <label id="lblBpPhasa" for="bpPhasa" class="block text-[11px] font-bold text-slate-400 mb-0.5">3. Phasa / Tegangan</label>
               <select id="bpPhasa" onchange="syncBpDayaLists(); calcBpUjlPreview();"
-                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-bold"></select>
+                class="w-full rounded-xl border border-slate-700 bg-slate-800 text-slate-100 px-2.5 py-2 text-xs font-bold"></select>
             </div>
             <div id="wrapDayaLama" class="hidden">
-              <label for="bpDayaLama" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">4. Daya Lama</label>
+              <label for="bpDayaLama" class="block text-[11px] font-bold text-slate-400 mb-0.5">4. Daya Lama</label>
               <select id="bpDayaLama" onchange="onBpDayaLamaChange(); calcBpUjlPreview();"
-                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-bold"></select>
+                class="w-full rounded-xl border border-slate-700 bg-slate-800 text-slate-100 px-2.5 py-2 text-xs font-bold"></select>
             </div>
             <div>
-              <label id="lblBpDayaBaru" for="bpDayaBaru" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">4. Daya Baru</label>
+              <label id="lblBpDayaBaru" for="bpDayaBaru" class="block text-[11px] font-bold text-slate-400 mb-0.5">4. Daya Baru</label>
               <select id="bpDayaBaru" onchange="syncBpKategori(); calcBpUjlPreview();"
-                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-bold"></select>
+                class="w-full rounded-xl border border-slate-700 bg-slate-800 text-slate-100 px-2.5 py-2 text-xs font-bold"></select>
             </div>
             <div>
-              <label for="bpKategori" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 flex items-center justify-between">
+              <label for="bpKategori" class="block text-[11px] font-bold text-slate-400 mb-0.5 flex items-center justify-between">
                 <span id="lblBpKategori">5. Tarif / Golongan</span>
-                <i class="fa-solid fa-lock text-[9px] text-emerald-600 dark:text-emerald-400"></i>
+                <i class="fa-solid fa-lock text-[9px] text-emerald-400"></i>
               </label>
               <select id="bpKategori" onchange="onTarifUserChange('simulasi', this.value); calcBpUjlPreview();"
-                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-bold"></select>
+                class="w-full rounded-xl border border-slate-700 bg-slate-800 text-slate-100 px-2.5 py-2 text-xs font-bold"></select>
             </div>
             <div id="wrapBpToken" class="col-span-2">
               <div class="flex items-center gap-2">
-                <label for="bpTokenSelect" class="text-[11px] font-bold text-slate-500 dark:text-slate-400 shrink-0">Token Perdana:</label>
+                <label for="bpTokenSelect" class="text-[11px] font-bold text-slate-400 shrink-0">Token Perdana:</label>
                 <select id="bpTokenSelect" onchange="calcBpUjlPreview()"
-                  class="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-bold">
+                  class="flex-1 rounded-xl border border-slate-700 bg-slate-800 text-slate-100 px-2.5 py-2 text-xs font-bold">
                   <option value="20000" selected>Rp 20.000 (Minimal)</option>
                   <option value="50000">Rp 50.000</option>
                   <option value="100000">Rp 100.000</option>
@@ -370,7 +376,7 @@
             </div>
           </div>
 
-          <div id="bpPreviewBox" class="rounded-2xl bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900 text-white p-3.5 shadow-md flex-1 flex flex-col justify-between"></div>
+          <div id="bpPreviewBox" class="rounded-2xl bg-gradient-to-br from-emerald-950 via-teal-950 to-slate-950 border border-emerald-900/50 text-white p-3.5 shadow-md flex-1 flex flex-col justify-between"></div>
 
           <button type="button" onclick="copyBpSummary()"
             class="shrink-0 w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-extrabold shadow-md active:scale-[0.99] transition flex items-center justify-center gap-2">
@@ -381,36 +387,36 @@
     </main>
 
     <!-- WATERMARK SLIM -->
-    <div class="shrink-0 py-1 text-center bg-slate-100/80 dark:bg-slate-950 border-t border-slate-200/70 dark:border-slate-800/70">
-      <span class="text-[10px] font-extrabold tracking-wider text-slate-500 dark:text-slate-400">
-        <i class="fa-solid fa-code text-cyan-600 dark:text-cyan-400 mr-1"></i>Developed by SONY WAHYU_2026
+    <div class="shrink-0 py-1 text-center bg-slate-950 border-t border-slate-800/80">
+      <span class="text-[10px] font-extrabold tracking-wider text-slate-400">
+        <i class="fa-solid fa-code text-cyan-400 mr-1"></i>Developed by SONY WAHYU@2026
       </span>
     </div>
 
     <!-- ==================== MOBILE BOTTOM NAVIGATION (3 TAB AKTIF, SIMULASI TERSEMBUNYI) ==================== -->
-    <nav class="sm:hidden shrink-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 grid grid-cols-3 gap-1.5 z-20">
-      <button type="button" onclick="switchTab('tdl')" id="mobTab-tdl" class="mob-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-blue-700 dark:text-cyan-400 bg-blue-50 dark:bg-slate-800 font-bold transition">
+    <nav class="sm:hidden shrink-0 bg-slate-900 border-t border-slate-800 px-2 py-1.5 grid grid-cols-3 gap-1.5 z-20">
+      <button type="button" onclick="switchTab('tdl')" id="mobTab-tdl" class="mob-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-cyan-400 bg-slate-800 font-bold transition">
         <i class="fa-solid fa-bolt text-base"></i>
         <span class="text-[10.5px] mt-0.5 leading-tight">INFO TDL</span>
       </button>
-      <button type="button" onclick="switchTab('rm')" id="mobTab-rm" class="mob-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 font-semibold transition">
+      <button type="button" onclick="switchTab('rm')" id="mobTab-rm" class="mob-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-semibold transition">
         <i class="fa-solid fa-gauge-high text-base"></i>
         <span class="text-[10.5px] mt-0.5 leading-tight">ENERGI MIN</span>
       </button>
-      <button type="button" onclick="switchTab('token')" id="mobTab-token" class="mob-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 font-semibold transition">
+      <button type="button" onclick="switchTab('token')" id="mobTab-token" class="mob-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-semibold transition">
         <i class="fa-solid fa-coins text-base"></i>
         <span class="text-[10.5px] mt-0.5 leading-tight">BELI TOKEN</span>
       </button>
-      <button type="button" onclick="switchTab('simulasi')" id="mobTab-simulasi" style="display:none" class="mob-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 font-semibold transition">
+      <button type="button" onclick="switchTab('simulasi')" id="mobTab-simulasi" style="display:none" class="mob-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-semibold transition">
         <i class="fa-solid fa-plug-circle-plus text-base"></i>
         <span class="text-[10.5px] mt-0.5 leading-tight">SIMULASI</span>
       </button>
     </nav>
 
     <!-- ==================== MODAL SETTING PBJ-TL/PPJ & ADMIN BANK ==================== -->
-    <div id="settingsModal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 flex items-center justify-center p-3.5">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-sm overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-700">
-        <div class="px-4 py-3 bg-gradient-to-r from-slate-900 via-blue-900 to-cyan-800 text-white flex items-center justify-between">
+    <div id="settingsModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-3.5">
+      <div class="bg-slate-900 rounded-2xl w-full max-w-sm overflow-hidden shadow-2xl border border-slate-700 text-slate-100">
+        <div class="px-4 py-3 bg-gradient-to-r from-slate-950 via-blue-950 to-cyan-900 text-white flex items-center justify-between border-b border-slate-800">
           <h3 class="text-sm font-extrabold flex items-center gap-2">
             <i class="fa-solid fa-gear text-amber-300"></i> Setting PBJ-TL (PPJ) & Admin Bank
           </h3>
@@ -422,19 +428,19 @@
         <form id="formSettings" onsubmit="submitSettingsForm(event)" class="p-4 space-y-3 text-xs">
           <div class="grid grid-cols-2 gap-2.5">
             <div>
-              <label for="setPpj" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">PBJ-TL / PPJ Umum (%)</label>
+              <label for="setPpj" class="block text-xs font-bold text-slate-300 mb-1">PBJ-TL / PPJ Umum (%)</label>
               <div class="relative">
                 <input id="setPpj" type="number" step="0.5" min="0" max="25" required
-                  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 pr-7 text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+                  class="w-full rounded-xl border border-slate-700 bg-slate-800 text-slate-100 px-3 py-2.5 pr-7 text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-cyan-500" />
                 <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 font-bold">%</span>
               </div>
               <p class="text-[10px] text-slate-400 mt-0.5">RT, Bisnis, Multiguna</p>
             </div>
             <div>
-              <label for="setPpjIndustri" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">PBJ-TL Industri (%)</label>
+              <label for="setPpjIndustri" class="block text-xs font-bold text-slate-300 mb-1">PBJ-TL Industri (%)</label>
               <div class="relative">
                 <input id="setPpjIndustri" type="number" step="0.5" min="0" max="25" required
-                  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 pr-7 text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+                  class="w-full rounded-xl border border-slate-700 bg-slate-800 text-slate-100 px-3 py-2.5 pr-7 text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-cyan-500" />
                 <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 font-bold">%</span>
               </div>
               <p class="text-[10px] text-slate-400 mt-0.5">Khusus Industri (def. 3%)</p>
@@ -442,19 +448,19 @@
           </div>
 
           <div>
-            <label for="setAdminBank" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Biaya Admin Bank / Loket (Rupiah)</label>
+            <label for="setAdminBank" class="block text-xs font-bold text-slate-300 mb-1">Biaya Admin Bank / Loket (Rupiah)</label>
             <div class="relative">
               <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold">Rp</span>
               <input id="setAdminBank" type="number" step="500" min="0" required
-                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 pl-9 pr-3 py-2.5 text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+                class="w-full rounded-xl border border-slate-700 bg-slate-800 text-slate-100 pl-9 pr-3 py-2.5 text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-cyan-500" />
             </div>
           </div>
 
-          <div class="rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 px-2.5 py-2 text-[11px] text-emerald-800 dark:text-emerald-300">
+          <div class="rounded-lg bg-emerald-950/50 border border-emerald-800 px-2.5 py-2 text-[11px] text-emerald-300">
             <i class="fa-solid fa-shield-halved mr-1"></i> Tarif <b>Sosial</b> & <b>Pemerintahan</b> otomatis <b>0%</b> (bebas PBJ-TL / PPJ).
           </div>
 
-          <button type="button" onclick="resetSettingsDefault()" class="text-xs font-bold text-cyan-600 dark:text-cyan-400 hover:underline">
+          <button type="button" onclick="resetSettingsDefault()" class="text-xs font-bold text-cyan-400 hover:underline">
             <i class="fa-solid fa-rotate-left mr-1"></i>Reset Default (Umum 9%, Industri 3%, Adm 3.500)
           </button>
 
@@ -474,9 +480,12 @@
       </div>
     </div>
   </div>
-  <!-- ==================== INLINE APPLICATION LOGIC (FIT-SCREEN / 3 TAB AKTIF) ==================== -->
+
+  <!-- ==================== APPLICATION LOGIC (DARK MODE / 3 TAB / GEO 2KM & 1 JAM) ==================== -->
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbzj2sKuVTYSDiscqYR_UDrRqicTJGaMB5EXflqx3TYGBj7p1CT_GGfX_bazDow296a7xg/exec';
+    const GEO_RADIUS_METER = 2000;          // Radius anti-duplikat: 2 km
+    const GEO_COOLDOWN_MS = 60 * 60 * 1000; // Jeda anti-duplikat: 1 jam
 
     const CATEGORY_ORDER = [
       'RUMAH TANGGA SUBSIDI', 'RUMAH TANGGA NON-SUBSIDI', 'BISNIS',
@@ -629,7 +638,7 @@
       }
     }
 
-    // ==================== GPS NATIVE PRESISI TINGGI + ANTI-DUPLIKAT ====================
+    // ==================== GPS NATIVE PRESISI + ANTI-DUPLIKAT 2 KM & JEDA 1 JAM ====================
     function getOrCreateDeviceId() {
       try {
         let id = localStorage.getItem('tdlDeviceId');
@@ -669,10 +678,16 @@
         if (!raw) return false;
         const prev = JSON.parse(raw);
         if (!prev || typeof prev.lat !== 'number' || typeof prev.lng !== 'number') return false;
+
+        // Jika sudah lewat 1 jam, izinkan pencatatan ulang
+        const elapsedMs = Date.now() - (Number(prev.ts) || 0);
+        if (elapsedMs > GEO_COOLDOWN_MS) return false;
+
+        // Izinkan upgrade IP_GEO ke GPS_AKURAT (server akan menimpa baris yang sama agar tetap 1 baris)
         if (!prev.isGps && isGps) return false;
+
         const dist = haversineClient(prev.lat, prev.lng, lat, lng);
-        const threshold = isGps ? 150 : 2000;
-        return dist <= threshold;
+        return dist <= GEO_RADIUS_METER;
       } catch (e) {
         return false;
       }
@@ -806,13 +821,7 @@
 
     // ==================== INITIALIZATION ====================
     document.addEventListener('DOMContentLoaded', () => {
-      try {
-        if (localStorage.getItem('tdlTheme') === 'dark') {
-          document.documentElement.classList.add('dark');
-          const ti = $('themeIcon');
-          if (ti) ti.className = 'fa-solid fa-sun text-amber-300';
-        }
-      } catch (e) {}
+      document.documentElement.classList.add('dark');
       loadAppData(false);
     });
 
@@ -860,28 +869,22 @@
       loadAppData(true);
     }
 
-    function toggleTheme() {
-      const isDark = document.documentElement.classList.toggle('dark');
-      try { localStorage.setItem('tdlTheme', isDark ? 'dark' : 'light'); } catch (e) {}
-      if ($('themeIcon')) $('themeIcon').className = isDark ? 'fa-solid fa-sun text-amber-300' : 'fa-solid fa-moon';
-    }
-
     function switchTab(name) {
       document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
       if ($('tab-' + name)) $('tab-' + name).classList.remove('hidden');
 
       document.querySelectorAll('.mob-tab').forEach(b => {
-        b.className = 'mob-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 font-semibold transition';
+        b.className = 'mob-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-semibold transition';
       });
       if ($('mobTab-' + name)) {
-        $('mobTab-' + name).className = 'mob-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-blue-700 dark:text-cyan-400 bg-blue-50 dark:bg-slate-800 font-bold transition';
+        $('mobTab-' + name).className = 'mob-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-cyan-400 bg-slate-800 font-bold transition';
       }
 
       document.querySelectorAll('.desk-tab').forEach(b => {
         b.className = 'desk-tab py-1.5 rounded-lg text-xs font-bold transition glass-pill text-white hover:bg-white/20';
       });
       if ($('deskTab-' + name)) {
-        $('deskTab-' + name).className = 'desk-tab py-1.5 rounded-lg text-xs font-bold transition bg-white text-blue-900 shadow';
+        $('deskTab-' + name).className = 'desk-tab py-1.5 rounded-lg text-xs font-bold transition bg-cyan-400 text-slate-950 shadow';
       }
     }
 
@@ -997,7 +1000,7 @@
           </div>
         </div>
 
-        <div class="space-y-1.5 text-xs bg-black/25 rounded-xl p-2.5">
+        <div class="space-y-1.5 text-xs bg-black/30 rounded-xl p-2.5">
           <div class="flex justify-between"><span class="text-slate-300">Tarif Kelebihan kVArh</span><strong class="${kvarh > 0 ? 'text-sky-300' : 'text-slate-400'}">${kvarh > 0 ? fmtRp(kvarh, 2) : '—'}</strong></div>
           <div class="flex justify-between"><span class="text-slate-300">Tarif PBJ-TL (PPJ)</span><strong class="${ppjPct === 0 ? 'text-emerald-300' : 'text-amber-200'}">${ppjPct === 0 ? '0% (Bebas PPJ)' : ppjPct + '%'}</strong></div>
           <div class="flex justify-between"><span class="text-slate-300">Ketentuan PPN</span><strong class="text-white">${t.ppnPersen > 0 && va > 6600 ? 'PPN ' + t.ppnPersen + '% (>6.600 VA)' : 'Bebas PPN (0%)'}</strong></div>
@@ -1070,7 +1073,7 @@
       if (over720) {
         const selisih720 = totalKwh - maxKwh720;
         alertEl.classList.remove('hidden');
-        alertEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-rose-600 dark:text-rose-400 mr-1"></i><b>MELEBIHI ${jamMax} JN!</b> Pemakaian ${fmtNum(totalKwh, 1)} kWh melampaui batas ${fmtNum(maxKwh720, 1)} kWh (+${fmtNum(selisih720, 1)} kWh).`;
+        alertEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-rose-400 mr-1"></i><b>MELEBIHI ${jamMax} JN!</b> Pemakaian ${fmtNum(totalKwh, 1)} kWh melampaui batas ${fmtNum(maxKwh720, 1)} kWh (+${fmtNum(selisih720, 1)} kWh).`;
       } else {
         alertEl.classList.add('hidden');
       }
@@ -1087,12 +1090,12 @@
       const grandTotal = subtotalEnergi + dendaKvarh + ppjRp + ppnRp + adminBank;
 
       $('rmHeroBox').innerHTML = `
-        <div class="rounded-xl bg-gradient-to-br from-blue-600 to-cyan-600 text-white p-2.5 shadow">
+        <div class="rounded-xl bg-gradient-to-br from-blue-700 to-cyan-700 text-white p-2.5 shadow">
           <div class="text-[10px] font-bold text-cyan-100 uppercase">Energi Min (${jamMin} JN)</div>
           <div class="text-base font-extrabold mt-0.5">${fmtNum(minKwh, 1)} kWh</div>
           <div class="text-[10px] text-cyan-100">Max ${jamMax} JN: <b>${fmtNum(maxKwh720, 1)} kWh</b></div>
         </div>
-        <div class="rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white p-2.5 shadow">
+        <div class="rounded-xl bg-gradient-to-br from-amber-600 to-orange-700 text-white p-2.5 shadow">
           <div class="text-[10px] font-bold text-amber-100 uppercase">Biaya Energi Min</div>
           <div class="text-base font-extrabold mt-0.5">${fmtRp(minRpEnergi, 0)}</div>
           <div class="text-[10px] text-amber-100">${fmtNum(minKwh, 1)} × ${fmtRp(lwbp, 2)}</div>
@@ -1128,7 +1131,7 @@
       if (!STATE.lastRmCalc) return showToast('Belum ada data', 'error');
       const c = STATE.lastRmCalc;
       const warn = c.over720 ? `\n⚠️ PERINGATAN: Pemakaian (${fmtNum(c.totalKwh, 1)} kWh) melebihi batas 720 JN (${fmtNum(c.maxKwh720, 1)} kWh)!` : '';
-      const txt = `*CEK ENERGI MINIMAL & ESTIMASI TAGIHAN LISTRIK*\nTarif: ${c.kategori} (${c.golongan}) | Daya: ${fmtDayaLabel(c.dayaBaruVa)}\n• Energi Minimal (40 JN): ${fmtNum(c.minKwh, 1)} kWh (${fmtRp(c.minRpEnergi)})\n• Batas Maksimal (720 JN): ${fmtNum(c.maxKwh720, 1)} kWh\n• Status: ${c.statusLabel}${warn}\n• Biaya Energi Ditagih: ${fmtRp(c.subtotalEnergi)}\n• PBJ-TL / PPJ (${c.ppjPersen}%): ${fmtRp(c.ppjRp)}\n• Admin Bank: ${fmtRp(c.adminBank)}\n*TOTAL ESTIMASI TAGIHAN: ${fmtRp(c.grandTotal)}*\n_*hanya simulasi/perkiraan — Developed by SONY WAHYU_2026_`;
+      const txt = `*CEK ENERGI MINIMAL & ESTIMASI TAGIHAN LISTRIK*\nTarif: ${c.kategori} (${c.golongan}) | Daya: ${fmtDayaLabel(c.dayaBaruVa)}\n• Energi Minimal (40 JN): ${fmtNum(c.minKwh, 1)} kWh (${fmtRp(c.minRpEnergi)})\n• Batas Maksimal (720 JN): ${fmtNum(c.maxKwh720, 1)} kWh\n• Status: ${c.statusLabel}${warn}\n• Biaya Energi Ditagih: ${fmtRp(c.subtotalEnergi)}\n• PBJ-TL / PPJ (${c.ppjPersen}%): ${fmtRp(c.ppjRp)}\n• Admin Bank: ${fmtRp(c.adminBank)}\n*TOTAL ESTIMASI TAGIHAN: ${fmtRp(c.grandTotal)}*\n_*hanya simulasi/perkiraan — Developed by SONY WAHYU@2026_`;
       copyTextSafe(txt, 'Ringkasan Energi Minimal disalin!');
     }
 
@@ -1193,7 +1196,7 @@
         alertEl.classList.remove('hidden');
         alertEl.innerHTML = `
           <div class="flex items-center justify-between gap-2">
-            <span><i class="fa-solid fa-ban text-rose-600 dark:text-rose-400 mr-1"></i><b>OVER ${jamMax} JN!</b> Maks ${fmtNum(maxKwh720, 1)} kWh (${fmtRp(maxNominal720, 0)})</span>
+            <span><i class="fa-solid fa-ban text-rose-400 mr-1"></i><b>OVER ${jamMax} JN!</b> Maks ${fmtNum(maxKwh720, 1)} kWh (${fmtRp(maxNominal720, 0)})</span>
             <button type="button" onclick="applyMaxTokenNominal(${maxNominal720})"
               class="shrink-0 px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[10.5px] font-extrabold">Sesuaikan</button>
           </div>`;
@@ -1227,7 +1230,7 @@
           </div>
         </div>
 
-        <div class="bg-black/25 rounded-lg p-2 my-1.5 space-y-1">
+        <div class="bg-black/30 rounded-lg p-2 my-1.5 space-y-1">
           <div class="flex justify-between text-[10.5px]">
             <span class="text-violet-200">Kuota ${jamMax} JN</span>
             <strong class="${over720 ? 'text-rose-300' : 'text-emerald-300'}">${fmtNum(maxKwh720, 1)} kWh (Maks ${fmtRp(maxNominal720, 0)})</strong>
@@ -1255,7 +1258,7 @@
       if (!STATE.lastTokenCalc) return showToast('Belum ada simulasi token', 'error');
       const c = STATE.lastTokenCalc;
       const warn = c.over720 ? `\n⚠️ MELEBIHI BATAS 720 JN (Maks ${fmtNum(c.maxKwh720, 1)} kWh / ${fmtRp(c.maxNominal720, 0)})` : `\n• Batas Kuota 720 JN: ${fmtNum(c.maxKwh720, 1)} kWh (Aman)`;
-      const txt = `*SIMULASI PEMBELIAN TOKEN LISTRIK*\nTarif: ${c.kategori} (${c.golongan}) | Daya: ${fmtDayaLabel(c.dayaBaruVa)}\n• Rupiah Pembelian: ${fmtRp(c.nominal)}\n• PBJ-TL / PPJ (${c.ppjPersen}%): -${fmtRp(c.ppjRp)}\n• Rupiah Beli Token: ${fmtRp(c.rupiahBeliToken)}\n• *Jumlah Token: ${fmtNum(c.jumlahTokenKwh, 2)} kWh* (TDL ${fmtRp(c.tarif, 2)})${warn}\n• Admin Bank: ${fmtRp(c.adminBank)}\n*TOTAL BAYAR: ${fmtRp(c.totalBayar)}*\n_*hanya simulasi/perkiraan — Developed by SONY WAHYU_2026_`;
+      const txt = `*SIMULASI PEMBELIAN TOKEN LISTRIK*\nTarif: ${c.kategori} (${c.golongan}) | Daya: ${fmtDayaLabel(c.dayaBaruVa)}\n• Rupiah Pembelian: ${fmtRp(c.nominal)}\n• PBJ-TL / PPJ (${c.ppjPersen}%): -${fmtRp(c.ppjRp)}\n• Rupiah Beli Token: ${fmtRp(c.rupiahBeliToken)}\n• *Jumlah Token: ${fmtNum(c.jumlahTokenKwh, 2)} kWh* (TDL ${fmtRp(c.tarif, 2)})${warn}\n• Admin Bank: ${fmtRp(c.adminBank)}\n*TOTAL BAYAR: ${fmtRp(c.totalBayar)}*\n_*hanya simulasi/perkiraan — Developed by SONY WAHYU@2026_`;
       copyTextSafe(txt, 'Ringkasan Token disalin!');
     }
 
@@ -1433,7 +1436,7 @@
     function copyBpSummary() {
       if (!STATE.lastBpCalc) return showToast('Belum ada hasil simulasi', 'error');
       const c = STATE.lastBpCalc;
-      const txt = `*SIMULASI ${c.jenis} LISTRIK*\nTarif: ${c.kategori} (${c.golongan}) | ${c.layanan}\nDaya: ${c.dayaLamaVa ? fmtDayaLabel(c.dayaLamaVa) + ' → ' : ''}${fmtDayaLabel(c.dayaBaruVa)} (Δ ${fmtNum(c.selisihVa)} VA)\n• BP: ${fmtRp(c.bp, 0)}\n• UJL: ${fmtRp(c.ujl, 0)}\n${c.layanan === 'Prabayar' ? '• Token Perdana: ' + fmtRp(c.tokenPerdana, 0) + '\n' : ''}*ESTIMASI TOTAL BIAYA: ${fmtRp(c.total, 0)}*\n_*hanya simulasi/perkiraan — Developed by SONY WAHYU_2026_`;
+      const txt = `*SIMULASI ${c.jenis} LISTRIK*\nTarif: ${c.kategori} (${c.golongan}) | ${c.layanan}\nDaya: ${c.dayaLamaVa ? fmtDayaLabel(c.dayaLamaVa) + ' → ' : ''}${fmtDayaLabel(c.dayaBaruVa)} (Δ ${fmtNum(c.selisihVa)} VA)\n• BP: ${fmtRp(c.bp, 0)}\n• UJL: ${fmtRp(c.ujl, 0)}\n${c.layanan === 'Prabayar' ? '• Token Perdana: ' + fmtRp(c.tokenPerdana, 0) + '\n' : ''}*ESTIMASI TOTAL BIAYA: ${fmtRp(c.total, 0)}*\n_*hanya simulasi/perkiraan — Developed by SONY WAHYU@2026_`;
       copyTextSafe(txt, 'Ringkasan Simulasi BP & UJL disalin!');
     }
 
