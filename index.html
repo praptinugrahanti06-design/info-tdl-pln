@@ -110,7 +110,7 @@
       </div>
 
       <!-- Desktop Top Navigation -->
-      <div class="hidden sm:grid grid-cols-4 gap-2 mt-2">
+      <div class="hidden sm:grid grid-cols-3 gap-2 mt-2">
         <button type="button" onclick="switchTab('tdl')" id="deskTab-tdl" class="desk-tab py-1.5 rounded-lg text-xs font-bold transition bg-white text-blue-900 shadow">
           <i class="fa-solid fa-bolt mr-1"></i> INFO TDL
         </button>
@@ -120,11 +120,10 @@
         <button type="button" onclick="switchTab('token')" id="deskTab-token" class="desk-tab py-1.5 rounded-lg text-xs font-bold transition glass-pill text-white hover:bg-white/20">
           <i class="fa-solid fa-coins mr-1"></i> BELI TOKEN
         </button>
-        <button type="button" onclick="switchTab('simulasi')" id="deskTab-simulasi" class="desk-tab py-1.5 rounded-lg text-xs font-bold transition glass-pill text-white hover:bg-white/20">
+        <button type="button" onclick="switchTab('simulasi')" id="deskTab-simulasi" style="display:none" class="desk-tab py-1.5 rounded-lg text-xs font-bold transition glass-pill text-white hover:bg-white/20">
           <i class="fa-solid fa-plug-circle-plus mr-1"></i> SIMULASI
         </button>
       </div>
-    </header>
 
     <!-- ==================== SPLASH LOADING AWAL (FOTO SKETSA) ==================== -->
     <div id="splashLoader" class="absolute inset-0 bg-gradient-to-b from-slate-950 via-blue-950/95 to-slate-900 backdrop-blur-md z-50 flex flex-col items-center justify-center text-white px-6 text-center">
@@ -387,8 +386,8 @@
       </span>
     </div>
 
-    <!-- ==================== MOBILE BOTTOM NAVIGATION (TOMBOL LEBIH BESAR) ==================== -->
-    <nav class="sm:hidden shrink-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 grid grid-cols-4 gap-1.5 z-20">
+    <!-- ==================== MOBILE BOTTOM NAVIGATION (3 TAB) ==================== -->
+    <nav class="sm:hidden shrink-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 grid grid-cols-3 gap-1.5 z-20">
       <button type="button" onclick="switchTab('tdl')" id="mobTab-tdl" class="mob-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-blue-700 dark:text-cyan-400 bg-blue-50 dark:bg-slate-800 font-bold transition">
         <i class="fa-solid fa-bolt text-base"></i>
         <span class="text-[10.5px] mt-0.5 leading-tight">INFO TDL</span>
@@ -401,7 +400,7 @@
         <i class="fa-solid fa-coins text-base"></i>
         <span class="text-[10.5px] mt-0.5 leading-tight">BELI TOKEN</span>
       </button>
-      <button type="button" onclick="switchTab('simulasi')" id="mobTab-simulasi" class="mob-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 font-semibold transition">
+      <button type="button" onclick="switchTab('simulasi')" id="mobTab-simulasi" style="display:none" class="mob-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 font-semibold transition">
         <i class="fa-solid fa-plug-circle-plus text-base"></i>
         <span class="text-[10.5px] mt-0.5 leading-tight">SIMULASI</span>
       </button>
