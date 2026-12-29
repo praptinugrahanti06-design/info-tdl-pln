@@ -61,7 +61,7 @@
 
           <div class="min-w-0">
             <h1 class="text-sm sm:text-base font-extrabold tracking-tight leading-tight truncate">
-              KALKULATOR TARIF LISTRIK
+              KALKULATOR TARIF LISTRIK & TOKEN
             </h1>
             <p class="text-[11px] text-cyan-100/95 font-medium truncate">
               TR (450VA–197kVA) • TM (240kVA–2MVA)
@@ -109,7 +109,7 @@
         </div>
       </div>
 
-      <!-- Desktop Top Navigation -->
+      <!-- Desktop Top Navigation (3 TAB AKTIF, SIMULASI TERSEMBUNYI) -->
       <div class="hidden sm:grid grid-cols-3 gap-2 mt-2">
         <button type="button" onclick="switchTab('tdl')" id="deskTab-tdl" class="desk-tab py-1.5 rounded-lg text-xs font-bold transition bg-white text-blue-900 shadow">
           <i class="fa-solid fa-bolt mr-1"></i> INFO TDL
@@ -124,6 +124,7 @@
           <i class="fa-solid fa-plug-circle-plus mr-1"></i> SIMULASI
         </button>
       </div>
+    </header>
 
     <!-- ==================== SPLASH LOADING AWAL (FOTO SKETSA) ==================== -->
     <div id="splashLoader" class="absolute inset-0 bg-gradient-to-b from-slate-950 via-blue-950/95 to-slate-900 backdrop-blur-md z-50 flex flex-col items-center justify-center text-white px-6 text-center">
@@ -302,7 +303,7 @@
         </div>
       </section>
 
-      <!-- TAB 4: SIMULASI BP & UJL (TANPA TULISAN PERMEN) -->
+      <!-- TAB 4: SIMULASI BP & UJL (TERSEMBUNYI, SIAP DIAKTIFKAN KEMBALI KAPAN SAJA) -->
       <section id="tab-simulasi" class="tab-panel tab-fade hidden flex-1 flex flex-col min-h-0">
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-3 shadow-sm border border-slate-200/80 dark:border-slate-800 flex-1 flex flex-col gap-2 min-h-0">
           <div class="flex items-center justify-between shrink-0">
@@ -386,7 +387,7 @@
       </span>
     </div>
 
-    <!-- ==================== MOBILE BOTTOM NAVIGATION (3 TAB) ==================== -->
+    <!-- ==================== MOBILE BOTTOM NAVIGATION (3 TAB AKTIF, SIMULASI TERSEMBUNYI) ==================== -->
     <nav class="sm:hidden shrink-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 grid grid-cols-3 gap-1.5 z-20">
       <button type="button" onclick="switchTab('tdl')" id="mobTab-tdl" class="mob-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-blue-700 dark:text-cyan-400 bg-blue-50 dark:bg-slate-800 font-bold transition">
         <i class="fa-solid fa-bolt text-base"></i>
@@ -473,7 +474,7 @@
       </div>
     </div>
   </div>
-  <!-- ==================== INLINE APPLICATION LOGIC (FIT-SCREEN / FETCH API) ==================== -->
+  <!-- ==================== INLINE APPLICATION LOGIC (FIT-SCREEN / 3 TAB AKTIF) ==================== -->
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbzj2sKuVTYSDiscqYR_UDrRqicTJGaMB5EXflqx3TYGBj7p1CT_GGfX_bazDow296a7xg/exec';
 
@@ -930,7 +931,7 @@
       }
     }
 
-    // ==================== TAB 1: INFO TDL (FONT PROPORSIONAL HP) ====================
+    // ==================== TAB 1: INFO TDL ====================
     function initTabTdl() {
       $('tdlDaya').innerHTML = buildDayaOptions(STATE.dayaList);
       $('tdlDaya').selectedIndex = 0;
@@ -1005,7 +1006,7 @@
       `;
     }
 
-    // ==================== TAB 2: CEK ENERGI MINIMAL (FONT PROPORSIONAL HP) ====================
+    // ==================== TAB 2: CEK ENERGI MINIMAL ====================
     function initTabRm() {
       $('rmDaya').innerHTML = buildDayaOptions(STATE.dayaList);
       $('rmDaya').selectedIndex = 0;
@@ -1131,7 +1132,7 @@
       copyTextSafe(txt, 'Ringkasan Energi Minimal disalin!');
     }
 
-    // ==================== TAB 3: BELI TOKEN (FONT PROPORSIONAL HP) ====================
+    // ==================== TAB 3: BELI TOKEN ====================
     function initTabToken() {
       $('tokPhasa').selectedIndex = 0;
       $('tokNominalSelect').selectedIndex = 0;
@@ -1258,7 +1259,7 @@
       copyTextSafe(txt, 'Ringkasan Token disalin!');
     }
 
-    // ==================== TAB 4: SIMULASI BP & UJL (FONT PROPORSIONAL HP) ====================
+    // ==================== TAB 4: SIMULASI BP & UJL (TERSEMBUNYI) ====================
     function initTabSimulasi() {
       $('bpLayanan').value = 'Prabayar';
       $('bpJenis').value = 'Pasang Baru';
