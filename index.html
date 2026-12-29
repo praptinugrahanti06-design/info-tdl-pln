@@ -481,7 +481,7 @@
     </div>
   </div>
 
-  <!-- ==================== APPLICATION LOGIC (DARK MODE / 3 TAB / GEO 2KM & 1 JAM) ==================== -->
+  <!-- ==================== APPLICATION LOGIC (DARK MODE / 3 TAB / GEO 2KM & 1 JAM / DESIMAL BERSIH) ==================== -->
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbzj2sKuVTYSDiscqYR_UDrRqicTJGaMB5EXflqx3TYGBj7p1CT_GGfX_bazDow296a7xg/exec';
     const GEO_RADIUS_METER = 2000;          // Radius anti-duplikat: 2 km
@@ -521,8 +521,8 @@
     };
 
     const $ = (id) => document.getElementById(id);
-    const fmtRp = (n, dec = 0) => 'Rp ' + (Number(n) || 0).toLocaleString('id-ID', { minimumFractionDigits: dec, maximumFractionDigits: dec });
-    const fmtNum = (n, dec = 0) => (Number(n) || 0).toLocaleString('id-ID', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    const fmtRp = (n, dec = 0) => 'Rp ' + (Number(n) || 0).toLocaleString('id-ID', { minimumFractionDigits: 0, maximumFractionDigits: dec });
+    const fmtNum = (n, dec = 0) => (Number(n) || 0).toLocaleString('id-ID', { minimumFractionDigits: 0, maximumFractionDigits: dec });
     const fmtDayaLabel = (va) => {
       const v = Number(va) || 0;
       if (v >= 1000000) return (v / 1000000).toLocaleString('id-ID', { maximumFractionDigits: 2 }) + ' MVA (' + fmtNum(v / 1000) + ' kVA)';
